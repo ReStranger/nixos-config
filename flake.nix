@@ -26,8 +26,8 @@
   inputs = {
     nixpkgs.follows = "unstable";
 
-    stable.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.xz";
-    unstable.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.xz";
+    stable.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst";
+    unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
     master.url = "github:NixOS/nixpkgs/master";
 
     davinci-nixpkgs.url = "github:NixOS/nixpkgs/2efa67fd26b6df417c33e4603185c701f260dd83";
