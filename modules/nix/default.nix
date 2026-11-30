@@ -50,7 +50,16 @@ in
     # Nix package manager settings
     nix =
       {
-        registry.s.flake = inputs.self;
+        registry = {
+          s.flake = inputs.self;
+          nixpkgs = {
+            flake = inputs.self;
+            to = lib.mkForce {
+              type = "path";
+              path = inputs.self.outPath;
+            };
+          };
+        };
 
         extraOptions = ''
           !include ${config.sops.templates.nix-github.path}
