@@ -83,6 +83,7 @@ in
           "npm:@restranger/repi-permission-system-modes"
           "npm:@restranger/repi-working-enhanced"
           "npm:@restranger/repi-advisor"
+          "npm:@restranger/repi-tasks"
           "npm:pi-usage-core"
           "git:github.com/ReStranger/pi-bifrost-provider"
           "git:github.com/ReStranger/pi-opencode-free"
