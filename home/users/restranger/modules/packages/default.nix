@@ -24,7 +24,6 @@ in
       fd.enable = true;
       jq.enable = true;
       lazydocker.enable = true;
-      lsd.enable = true;
       ripgrep.enable = true;
       zoxide.enable = true;
     };

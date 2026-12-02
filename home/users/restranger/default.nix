@@ -98,6 +98,7 @@ in
     btop.enable = true;
     cachix.enable = true;
     direnv.enable = true;
+    eza.enable = true;
     fzf.enable = true;
     git.enable = true;
     lazygit.enable = true;
