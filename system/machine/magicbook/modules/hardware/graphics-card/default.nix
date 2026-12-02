@@ -12,7 +12,7 @@
   services.xserver.videoDrivers = [ "amdgpu" ];
 
   environment = {
-    systemPackages = with pkgs; [ nvtopPackages.amd ];
+    systemPackages = [ pkgs.nvtop ];
     variables.MESA_SHADER_CACHE_MAX_SIZE = "12G";
   };
 }
