@@ -110,8 +110,8 @@ in
         zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
         zstyle ':completion:*' list-colors "$${(s.:.)LS_COLORS}"
         zstyle ':completion:*' menu no
-        zstyle ':fzf-tab:complete:cd:*' fzf-preview 'lsd --color=always $realpath'
-        zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'lsd --color=always $realpath'
+        zstyle ':fzf-tab:complete:cd:*' fzf-preview '${getExe pkgs.eza} --color=always --icons=always $realpath'
+        zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview '${getExe pkgs.eza} --color=always --icons=always $realpath'
               zstyle ":fzf-tab:*" fzf-flags \
                 -e \
                 -i \
