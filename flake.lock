@@ -624,22 +624,6 @@
         "type": "github"
       }
     },
-    "fzf-zsh-completions": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1793290226,
-        "narHash": "sha256-oFVxty9himv6Pr0C5KFXQnbsqj2TJAmkw+0oc+/Y9mU=",
-        "owner": "chitoku-k",
-        "repo": "fzf-zsh-completions",
-        "rev": "1dc7a1f9d98df02f0b133d1d384deb0c80dd16d3",
-        "type": "github"
-      },
-      "original": {
-        "owner": "chitoku-k",
-        "repo": "fzf-zsh-completions",
-        "type": "github"
-      }
-    },
     "ghostty": {
       "inputs": {
         "flake-compat": "flake-compat_2",
@@ -1929,7 +1913,6 @@
         "disko": "disko",
         "flake-parts": "flake-parts_2",
         "fzf-tab": "fzf-tab",
-        "fzf-zsh-completions": "fzf-zsh-completions",
         "ghostty": "ghostty",
         "home-manager": "home-manager_2",
         "hyprland": "hyprland",
@@ -1959,10 +1942,7 @@
         "zen-browser": "zen-browser",
         "zsh-auto-notify": "zsh-auto-notify",
         "zsh-autopair": "zsh-autopair",
-        "zsh-autosuggestions": "zsh-autosuggestions",
         "zsh-completions": "zsh-completions",
-        "zsh-history-substring-search": "zsh-history-substring-search",
-        "zsh-syntax-highlighting": "zsh-syntax-highlighting",
         "zsh-vi-mode": "zsh-vi-mode"
       }
     },
@@ -2496,22 +2476,6 @@
         "type": "github"
       }
     },
-    "zsh-autosuggestions": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1750781703,
-        "narHash": "sha256-KmkXgK1J6iAyb1FtF/gOa0adUnh1pgFsgQOUnNngBaE=",
-        "owner": "zsh-users",
-        "repo": "zsh-autosuggestions",
-        "rev": "85919cd1ffa7d2d5412f6d3fe437ebdbeeec4fc5",
-        "type": "github"
-      },
-      "original": {
-        "owner": "zsh-users",
-        "repo": "zsh-autosuggestions",
-        "type": "github"
-      }
-    },
     "zsh-completions": {
       "flake": false,
       "locked": {
@@ -2525,38 +2489,6 @@
       "original": {
         "owner": "zsh-users",
         "repo": "zsh-completions",
-        "type": "github"
-      }
-    },
-    "zsh-history-substring-search": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1789715484,
-        "narHash": "sha256-zJYTmlZy/b40dX1ZIeEo0/Vianm0Call04uwJDD1rYw=",
-        "owner": "zsh-users",
-        "repo": "zsh-history-substring-search",
-        "rev": "a0bdb0d47dbaba31dba2db7af8c48a5d9c74049a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "zsh-users",
-        "repo": "zsh-history-substring-search",
-        "type": "github"
-      }
-    },
-    "zsh-syntax-highlighting": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1791566209,
-        "narHash": "sha256-ekCMmobd/OaCYStIoEx0l0HEn+6cD98jPlG8lMLl5bQ=",
-        "owner": "zsh-users",
-        "repo": "zsh-syntax-highlighting",
-        "rev": "e6683f20e5c38d3e5447f45845d04ddda75d0f23",
-        "type": "github"
-      },
-      "original": {
-        "owner": "zsh-users",
-        "repo": "zsh-syntax-highlighting",
         "type": "github"
       }
     },
