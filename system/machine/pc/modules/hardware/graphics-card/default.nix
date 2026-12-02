@@ -18,7 +18,7 @@
     "amdgpu"
   ];
   environment = {
-    systemPackages = with pkgs; [ nvtopPackages.amd ];
+    systemPackages = [ pkgs.nvtop ];
     variables = {
       RUSTICL_ENABLE = "radeonsi";
       MESA_SHADER_CACHE_MAX_SIZE = "12G";
