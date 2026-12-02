@@ -65,6 +65,11 @@
 
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
 
+    lanzaboote = {
+      url = "https://flakehub.com/f/nix-community/lanzaboote/*";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     hyprland.url = "https://flakehub.com/f/hyprwm/Hyprland/*";
 
     astal = {

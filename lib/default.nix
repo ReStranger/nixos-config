@@ -64,6 +64,7 @@ let
           inputs.sops-nix.nixosModules.sops
           inputs.ncro.nixosModules.default
           inputs.nixos-millennium.nixosModules.default
+          inputs.lanzaboote.nixosModules.lanzaboote
           # inputs.nur.modules.nixos.default
         ]
         ++ constructors;
