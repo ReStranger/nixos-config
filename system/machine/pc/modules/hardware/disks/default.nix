@@ -77,7 +77,7 @@
     "/boot" = {
       device = "/dev/nvme0n1p6";
       fsType = "vfat";
-      options = [ "fmask=0022" "dmask=0022" ];
+      options = [ "fmask=0077" "dmask=0077" ];
     };
     "/mnt/sda1" = {
       device = "/dev/disk/by-label/STORAGE";
