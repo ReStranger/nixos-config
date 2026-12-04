@@ -1,6 +1,8 @@
 { self
 , config
 , lib
+, inputs
+, pkgs
 , ...
 }:
 let
@@ -9,9 +11,7 @@ let
   inherit (lib.hm.dag) entryAfter;
 in
 {
-  options.module.ghostty = {
-    enable = mkEnableOption "Enable ghostty module";
-  };
+  options.module.ghostty.enable = mkEnableOption "Enable ghostty module";
 
   config = mkIf cfg.enable {
     home.activation.linkGhosttyShader = entryAfter [ "writeBoundary" ] ''
@@ -19,6 +19,7 @@ in
     '';
     programs.ghostty = {
       enable = true;
+      package = inputs.ghostty.packages.${pkgs.stdenv.hostPlatform.system}.default;
       settings = {
         font-family = mkForce "Maple Mono NF";
         background-opacity = mkForce 0.87;
