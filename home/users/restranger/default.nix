@@ -86,10 +86,6 @@ in
     xdg-user-dirs.enable = isLinux && isWorkstation;
 
     anyrun.enable = hyprlandEnable && isLinux && isWorkstation;
-    discord = {
-      enable = hyprlandEnable && isLinux && isWorkstation;
-      withVencord = true;
-    };
     dolphin.enable = hyprlandEnable && isLinux && isWorkstation;
     kidex.enable = hyprlandEnable && isLinux && isWorkstation;
     hyprland.enable = hyprlandEnable && isLinux && isWorkstation;

@@ -68,6 +68,7 @@ in
         nerd-fonts.ubuntu
       ]
       ++ optionals isWorkstation [
+        discord-phoenix
         libreoffice-qt
         krita
         vlc
