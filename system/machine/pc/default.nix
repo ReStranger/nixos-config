@@ -46,6 +46,7 @@
         enable = true;
         wifi.backend = "iwd";
       };
+      oo7.enable = true;
       openssh.enable = true;
       opentablet.enable = true;
       polkit.enable = true;
