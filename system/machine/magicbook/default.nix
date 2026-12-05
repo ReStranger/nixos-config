@@ -38,6 +38,7 @@ _: {
           macAddress = "random";
         };
       };
+      oo7.enable = true;
       openssh.enable = true;
       opentablet.enable = true;
       polkit.enable = true;
