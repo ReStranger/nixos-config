@@ -1,0 +1,18 @@
+{
+  "linux-x64": {
+    "version": "2.0.2",
+    "hash": "sha256-VonmR5vcy1RwMDSbNHXfmLN7mHTtdRttkn6mg4iP8IQ="
+  },
+  "linux-arm64": {
+    "version": "2.0.2",
+    "hash": "sha256-htCvM/ne+qri4wRQte3HUY4mwcdPP+3yjQUf9ZhGxAM="
+  },
+  "osx-x64": {
+    "version": "2.0.100805",
+    "hash": "sha256-Clvy9No6NUL4gY/AuP7LZbnAFhCqxOx42BxEmn2XJUY="
+  },
+  "osx-arm64": {
+    "version": "2.0.100805",
+    "hash": "sha256-MbcHcgnkDi70JA06L2cct/qw1baavyNW676v/kHT5+o="
+  }
+}
