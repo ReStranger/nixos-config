@@ -30,17 +30,10 @@ in
       settings = {
         lastChangelogVersion = getVersion pkgs.pi-bun;
         defaultProvider = "opencode-free";
-        defaultModel = "antigravity/gemini-4-hydrogen:xhigh";
+        defaultModel = "antigravity/gemini-4-hydrogen:low";
         enabledModels = [
-          "antigravity/gemini-4-hydrogen:xhigh"
-          "opencode-free/glm-5.3-flash-free:max"
-          "opencode-free/deepseek-v4.1-flash-free:max"
-          "bifrost/weegam/gpt-5.4:xhigh"
-          "antigravity/claude-opus-4-6"
-          "antigravity/claude-sonnet-4-6"
-          "opencode-free/beam-free:high"
-          "bifrost/deepseek-v4-flash"
-          "bifrost/glm-5.3"
+          "antigravity/gemini-4-hydrogen:low"
+          "opencode-free/deepseek-v4.1-flash-free:low"
         ];
         terminal = {
           clearOnShrink = true;
