@@ -25,6 +25,11 @@
     }
     {
       name = "workspace-3-pin-discord";
+      match.class = "^com.discord.libdiscord$";
+      workspace = "3 silent";
+    }
+    {
+      name = "workspace-3-pin-discord";
       match.class = "^discord$";
       workspace = "3 silent";
     }

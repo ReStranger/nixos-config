@@ -324,6 +324,7 @@ in
               # Pass through for Discord
               (d "CTRL + SHIFT + M" "hl.dsp.pass({ window = 'class:^(discord)$' })" { })
               (d "CTRL + SHIFT + M" "hl.dsp.pass({ window = 'class:^(vesktop)$' })" { })
+              (d "CTRL + SHIFT + M" "hl.dsp.pass({ window = 'class:^(com.discord.libdiscord)$' })" { })
             ]
             ++ (builtins.concatLists (
               builtins.genList
