@@ -70,13 +70,7 @@ in
 
         packages = [
           "npm:pi-web-access"
-          "npm:@restranger/repi-model-fallback"
-          "npm:@restranger/repi-subagents"
-          "npm:@restranger/repi-permission-system-core"
-          "npm:@restranger/repi-permission-system-modes"
-          "npm:@restranger/repi-working-enhanced"
-          "npm:@restranger/repi-advisor"
-          "npm:@restranger/repi-tasks"
+          "npm:@restranger/repi-mono"
           "npm:pi-usage-core"
           "git:github.com/ReStranger/pi-bifrost-provider"
           "git:github.com/ReStranger/pi-opencode-free"
