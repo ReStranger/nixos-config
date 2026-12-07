@@ -56,13 +56,8 @@ stdenv.mkDerivation (finalAttrs: {
       --output "$patchOutput"
 
     ${lib.optionalString stdenv.hostPlatform.isLinux ''
-      makeWrapper $out/opt/discord-phoenix/bin/DiscordDevelopment $out/bin/discord-phoenix \
-        --prefix LD_LIBRARY_PATH : $out/opt/discord-phoenix
-
-      install -Dm644 \
-        $out/opt/discord-phoenix/share/icons/hicolor/256x256/apps/com.discord.libdiscord.png \
-        $out/share/icons/hicolor/256x256/apps/discord-phoenix.png
-      cp -a $out/opt/discord-phoenix/share/icons/hicolor/. $out/share/icons/hicolor/
+      makeWrapper $out/opt/discord-phoenix/bin/discord-phoenix $out/bin/discord-phoenix \
+        --prefix LD_LIBRARY_PATH : $out/opt/discord-phoenix/lib/discord-phoenix
     ''}
     ${lib.optionalString stdenv.hostPlatform.isDarwin ''
       app=$(echo $out/Applications/*.app)
