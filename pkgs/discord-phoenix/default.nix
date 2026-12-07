@@ -74,6 +74,7 @@ else
     extraInstallCommands = ''
       mkdir -p $out/share
       ln -s ${unwrapped}/share/applications $out/share/applications
+      ln -s ${unwrapped}/share/icons $out/share/icons
     '';
 
     passthru = {

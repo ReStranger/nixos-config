@@ -58,6 +58,9 @@ stdenv.mkDerivation (finalAttrs: {
     ${lib.optionalString stdenv.hostPlatform.isLinux ''
       makeWrapper $out/opt/discord-phoenix/bin/discord-phoenix $out/bin/discord-phoenix \
         --prefix LD_LIBRARY_PATH : $out/opt/discord-phoenix/lib/discord-phoenix
+
+      install -Dm644 ${./icon.png} \
+        $out/share/icons/hicolor/256x256/apps/discord-phoenix.png
     ''}
     ${lib.optionalString stdenv.hostPlatform.isDarwin ''
       app=$(echo $out/Applications/*.app)
