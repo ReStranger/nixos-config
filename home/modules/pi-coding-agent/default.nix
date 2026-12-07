@@ -56,7 +56,7 @@ in
 
         defaultTools = [ "+codemode" "+tool_search" ];
         "codemode.mode" = "on";
-        "codemode.inlineBudget" = 3000;
+        "codemode.inlineBudget" = 6000;
 
         compaction = {
           enabled = true;
