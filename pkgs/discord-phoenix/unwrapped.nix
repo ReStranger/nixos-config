@@ -18,13 +18,11 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "discord-phoenix-unwrapped";
   inherit (release) version;
 
-  # The patcher is a dependency-free TypeScript tree; Node runs it directly
-  # through type stripping, so no node_modules or build step are needed.
   src = fetchFromGitHub {
-    owner = "ReStranger";
+    owner = "Vendicated";
     repo = "DiscordPhoenixPatcher";
-    rev = "2440dca0d37a6d7ae2784d30a3a49d703766d038";
-    hash = "sha256-DiYa6G4qtkGfSXVCt1VhsO8jAspgfg4NyWxMKVhhBA4=";
+    rev = "59f0e8428f8c8bd7fa6077abc4e9abd19b0e3f53";
+    hash = "sha256-9v4pgxkCI/lNxeCyZDPoxkPYJ+EL9lU4ULfQOOFWI4Q=";
   };
 
   nativeBuildInputs = [
