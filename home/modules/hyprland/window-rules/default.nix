@@ -130,6 +130,14 @@
     }
     {
       name = "clock";
+      match.class = "^zen-beta$";
+      match.initial_title = "^Little Zen$";
+      size = "760 515";
+      float = true;
+      center = true;
+    }
+    {
+      name = "clock";
       match.class = "^org.kde.kclock$";
       size = "437 550";
       float = true;
