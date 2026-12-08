@@ -168,8 +168,8 @@ in
             "${piMonorepoPath}/*" = "allow";
           };
           "external_directory_write" = {
+            "*" = "ask";
             "/tmp/pi/*" = "allow";
-            "*" = "deny";
           };
         };
 
