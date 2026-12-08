@@ -17,7 +17,7 @@ in
   config = mkIf cfg.enable {
     programs.steam = {
       enable = true;
-      package = pkgs.millennium-steam;
+      package = pkgs.steamWithMillennium;
       extraCompatPackages = with pkgs; [
         proton-ge-bin
         proton-cachyos-bin
