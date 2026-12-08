@@ -13,7 +13,7 @@
   xclip,
   makeBinaryWrapper,
   stdenvNoCC,
-  bun,
+  bun-canary,
   installShellFiles,
 }:
 buildNpmPackage (finalAttrs: {
@@ -54,7 +54,7 @@ buildNpmPackage (finalAttrs: {
 
   nativeBuildInputs = [
     makeBinaryWrapper
-    bun
+    bun-canary
     installShellFiles
   ];
 
@@ -70,8 +70,8 @@ buildNpmPackage (finalAttrs: {
     npm run build:offline
 
     pushd packages/coding-agent
-    bun build --compile --no-compile-autoload-bunfig --no-compile-autoload-dotenv \
-      ./dist/bun/cli.js ./src/utils/image-resize-worker.ts ./src/extensions/codemode/worker.ts \
+    bun build --compile --aot --aot-allow-code-from-disk --no-compile-autoload-bunfig --no-compile-autoload-dotenv \
+      ./src/bun/cli.ts ./src/utils/image-resize-worker.ts ./src/extensions/codemode/worker.ts \
       --outfile $TMPDIR/pi
     popd
 
