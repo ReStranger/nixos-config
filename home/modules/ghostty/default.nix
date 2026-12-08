@@ -27,11 +27,8 @@ in
         background-blur = true;
         window-inherit-working-directory = false;
         custom-shader = "cursor_smear.glsl";
+        shell-integration-features = "ssh-env,ssh-terminfo";
       };
     };
-    programs.ssh.extraConfig = ''
-      Host *
-          SetEnv TERM=xterm-256color
-    '';
   };
 }
