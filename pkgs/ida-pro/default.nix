@@ -1,41 +1,42 @@
-{ autoPatchelfHook
-, cairo
-, dbus
-, fontconfig
-, freetype
-, glib
-, gtk3
-, lib
-, libdrm
-, libGL
-, libkrb5
-, libsecret
-, libunwind
-, libxkbcommon
-, makeWrapper
-, openssl
-, perl
-, python313
-, stdenv
-, libxcb-wm
-, libxcb-render-util
-, libxcb-keysyms
-, libxcb-image
-, libxcb-cursor
-, libxrender
-, libxi
-, libxext
-, libxau
-, libx11
-, libxcrypt-legacy
-, qt6
-, libsm
-, libice
-, libxcb
-, zlib
-, requireFile
-, hexPatches ? [ ]
-, # hexPatches: hex patterns to substitute in specified files immediately after
+{
+  autoPatchelfHook,
+  cairo,
+  dbus,
+  fontconfig,
+  freetype,
+  glib,
+  gtk3,
+  lib,
+  libdrm,
+  libGL,
+  libkrb5,
+  libsecret,
+  libunwind,
+  libxkbcommon,
+  makeWrapper,
+  openssl,
+  perl,
+  python313,
+  stdenv,
+  libxcb-wm,
+  libxcb-render-util,
+  libxcb-keysyms,
+  libxcb-image,
+  libxcb-cursor,
+  libxrender,
+  libxi,
+  libxext,
+  libxau,
+  libx11,
+  libxcrypt-legacy,
+  qt6,
+  libsm,
+  libice,
+  libxcb,
+  zlib,
+  requireFile,
+  hexPatches ? [ ],
+  # hexPatches: hex patterns to substitute in specified files immediately after
   # install. Can be used, for example, to replace the embedded SSL certificates
   # for compatibility with a self-hosted Lumina server.
   # Since IDA is distributed as a binary, such patching is the only recourse
@@ -45,20 +46,17 @@ let
   pythonForIDA = python313.withPackages (ps: with ps; [ rpyc ]);
 
   # Callers can supply their own binary substitutions via `hexPatches`.
-  patchScript =
-    lib.concatMapStringsSep "\n"
-      (
-        p:
-        let
-          forcecntDecl = lib.optionalString (p ? assertCount) "my $forcecnt = ${toString p.assertCount};";
-        in
-        ''
-          if [ -f "$IDADIR/${p.filename}" ]; then
-            ${lib.getExe perl} -0777 -pi -e '${forcecntDecl} my $cnt = (s/\Q''${\pack("H*","${p.from}")}\E/''${\pack("H*","${p.to}")}/g) || 0; die "Expected $forcecnt substitutions, did $cnt\n" if defined $forcecnt && $cnt != $forcecnt' "$IDADIR/${p.filename}"
-          fi
-        ''
-      )
-      hexPatches;
+  patchScript = lib.concatMapStringsSep "\n" (
+    p:
+    let
+      forcecntDecl = lib.optionalString (p ? assertCount) "my $forcecnt = ${toString p.assertCount};";
+    in
+    ''
+      if [ -f "$IDADIR/${p.filename}" ]; then
+        ${lib.getExe perl} -0777 -pi -e '${forcecntDecl} my $cnt = (s/\Q''${\pack("H*","${p.from}")}\E/''${\pack("H*","${p.to}")}/g) || 0; die "Expected $forcecnt substitutions, did $cnt\n" if defined $forcecnt && $cnt != $forcecnt' "$IDADIR/${p.filename}"
+      fi
+    ''
+  ) hexPatches;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "ida-pro";

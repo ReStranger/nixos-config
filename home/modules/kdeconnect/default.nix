@@ -1,7 +1,8 @@
-{ config
-, lib
-, hyprlandEnable
-, ...
+{
+  config,
+  lib,
+  hyprlandEnable,
+  ...
 }:
 let
   cfg = config.module.kdeconnect;

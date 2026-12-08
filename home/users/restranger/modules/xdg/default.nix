@@ -1,13 +1,16 @@
-{ config
-, lib
-, pkgs
-, inputs
-, ...
+{
+  config,
+  lib,
+  pkgs,
+  inputs,
+  ...
 }:
 let
   inherit (lib) mkEnableOption mkIf;
 
-  browser = "${inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.beta}/share/applications/zen-beta.desktop";
+  browser = "${
+    inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.beta
+  }/share/applications/zen-beta.desktop";
   editor = "${pkgs.neovim}/share/application/nvim.desktop";
   imageViewer = "${pkgs.imv}/share/application/imv.desktop";
   videoPlayer = "${pkgs.vlc}/share/application/vlc.desktop";
@@ -92,14 +95,13 @@ let
     "application/x-msi"
   ];
 
-  mkAssociations = names: desktopFile:
+  mkAssociations =
+    names: desktopFile:
     builtins.listToAttrs (
-      map
-        (name: {
-          inherit name;
-          value = desktopFile;
-        })
-        names
+      map (name: {
+        inherit name;
+        value = desktopFile;
+      }) names
     );
 
   associationRules = [
@@ -157,13 +159,9 @@ let
     }
   ];
 
-  associations =
-    builtins.foldl'
-      (
-        acc: rule: acc // (mkAssociations rule.mimes rule.desktopFile)
-      )
-      { }
-      associationRules;
+  associations = builtins.foldl' (
+    acc: rule: acc // (mkAssociations rule.mimes rule.desktopFile)
+  ) { } associationRules;
 in
 {
   options.module.user.xdg.enable = mkEnableOption "Enable xdg";

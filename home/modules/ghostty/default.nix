@@ -1,9 +1,10 @@
-{ self
-, config
-, lib
-, inputs
-, pkgs
-, ...
+{
+  self,
+  config,
+  lib,
+  inputs,
+  pkgs,
+  ...
 }:
 let
   cfg = config.module.ghostty;

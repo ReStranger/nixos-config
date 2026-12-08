@@ -1,10 +1,11 @@
-{ self
-, config
-, inputs
-, pkgs
-, lib
-, username
-, ...
+{
+  self,
+  config,
+  inputs,
+  pkgs,
+  lib,
+  username,
+  ...
 }:
 let
   cfg = config.module.opencode;
@@ -144,7 +145,10 @@ in
                   name = "GPT-5.4";
                   capabilities = {
                     tools = true;
-                    input = [ "text" "image" ];
+                    input = [
+                      "text"
+                      "image"
+                    ];
                     output = [ "text" ];
                   };
                   limit = {
@@ -195,7 +199,10 @@ in
                   name = "GLM-5.2";
                   capabilities = {
                     tools = true;
-                    input = [ "text" "image" ];
+                    input = [
+                      "text"
+                      "image"
+                    ];
                     output = [ "text" ];
                   };
                   limit = {

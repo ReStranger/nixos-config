@@ -1,8 +1,9 @@
-{ inputs
-, lib
-, pkgs
-, config
-, ...
+{
+  inputs,
+  lib,
+  pkgs,
+  config,
+  ...
 }:
 let
   cfg = config.module.programs.home-manager;

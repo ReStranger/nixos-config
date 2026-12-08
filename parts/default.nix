@@ -1,4 +1,3 @@
-libx:
-{
+libx: {
   imports = libx.allDirs ./.;
 }

@@ -1,12 +1,12 @@
-{ config
-, lib
-, pkgs
-, ...
+{
+  config,
+  lib,
+  pkgs,
+  ...
 }:
 let
   cfg = config.module.ida;
-  inherit
-    (lib)
+  inherit (lib)
     concatStringsSep
     mapAttrsToList
     mkIf
@@ -19,7 +19,8 @@ let
 
   channel = name: axis: colors."${name}-rgb-${axis}";
 
-  rgba = alpha: name:
+  rgba =
+    alpha: name:
     let
       rgb = axis: channel name axis;
     in
@@ -79,16 +80,18 @@ let
 
   themeDir = "${config.home.homeDirectory}/.idapro/themes/stylix";
 
-  themedIcon = file:
+  themedIcon =
+    file:
     let
       accent = withHashtag.base0D;
     in
     pkgs.runCommandLocal "ida-${removeSuffix ".png" (baseNameOf file)}-icon"
       {
         nativeBuildInputs = [ pkgs.imagemagick ];
-      } ''
-      magick ${file} -alpha set -channel RGB -fill '${accent}' -colorize 100% $out
-    '';
+      }
+      ''
+        magick ${file} -alpha set -channel RGB -fill '${accent}' -colorize 100% $out
+      '';
 in
 {
   config = mkIf cfg.enable {

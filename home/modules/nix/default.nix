@@ -1,7 +1,8 @@
-{ config
-, inputs
-, lib
-, ...
+{
+  config,
+  inputs,
+  lib,
+  ...
 }:
 let
   cfg = config.module.nix;

@@ -1,12 +1,12 @@
-{ lib
-, pkgs
-, config
-, ...
+{
+  lib,
+  pkgs,
+  config,
+  ...
 }:
 let
   cfg = config.module.programs.steam;
-  inherit
-    (lib)
+  inherit (lib)
     mkEnableOption
     mkIf
     ;

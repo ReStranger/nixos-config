@@ -1,20 +1,20 @@
-{ lib
-, stdenv
-, buildNpmPackage
-, fetchFromGitHub
-, fetchurl
-, nix-update-script
-, versionCheckHook
-, writableTmpDirAsHomeHook
-, ripgrep
-, fd
-, wl-clipboard
-, xclip
-, makeBinaryWrapper
-, stdenvNoCC
-, bun
-, installShellFiles
-,
+{
+  lib,
+  stdenv,
+  buildNpmPackage,
+  fetchFromGitHub,
+  fetchurl,
+  nix-update-script,
+  versionCheckHook,
+  writableTmpDirAsHomeHook,
+  ripgrep,
+  fd,
+  wl-clipboard,
+  xclip,
+  makeBinaryWrapper,
+  stdenvNoCC,
+  bun,
+  installShellFiles,
 }:
 buildNpmPackage (finalAttrs: {
   pname = "pi-coding-agent";
@@ -87,55 +87,54 @@ buildNpmPackage (finalAttrs: {
   # npm workspace symlinks in the output point into packages/ which
   # doesn't exist there. Replace runtime deps with built content and
   # delete the rest.
-  postInstall =
-    ''
-      local nm="$out/lib/node_modules/pi-monorepo/node_modules"
+  postInstall = ''
+    local nm="$out/lib/node_modules/pi-monorepo/node_modules"
 
-      # Replace workspace deps needed at runtime with real copies
-      for ws in @earendil-works/chord:packages/chord \
-                @earendil-works/pi-ai:packages/ai \
-                @earendil-works/pi-agent-core:packages/agent \
-                @earendil-works/pi-codemode:packages/codemode \
-                @earendil-works/pi-durable:packages/durable \
-                @earendil-works/pi-env:packages/env \
-                @earendil-works/pi-mcp:packages/mcp \
-                @earendil-works/pi-schema:packages/schema \
-                @earendil-works/pi-telemetry:packages/telemetry \
-                @earendil-works/pi-tui:packages/tui; do
-        IFS=: read -r pkg src <<< "$ws"
-        if [ -e "$nm/$pkg" ] || [ -L "$nm/$pkg" ]; then
-          rm -rf "$nm/$pkg"
-          cp -r "$src" "$nm/$pkg"
-        fi
-      done
+    # Replace workspace deps needed at runtime with real copies
+    for ws in @earendil-works/chord:packages/chord \
+              @earendil-works/pi-ai:packages/ai \
+              @earendil-works/pi-agent-core:packages/agent \
+              @earendil-works/pi-codemode:packages/codemode \
+              @earendil-works/pi-durable:packages/durable \
+              @earendil-works/pi-env:packages/env \
+              @earendil-works/pi-mcp:packages/mcp \
+              @earendil-works/pi-schema:packages/schema \
+              @earendil-works/pi-telemetry:packages/telemetry \
+              @earendil-works/pi-tui:packages/tui; do
+      IFS=: read -r pkg src <<< "$ws"
+      if [ -e "$nm/$pkg" ] || [ -L "$nm/$pkg" ]; then
+        rm -rf "$nm/$pkg"
+        cp -r "$src" "$nm/$pkg"
+      fi
+    done
 
-      # Delete remaining workspace symlinks (packages/* and apps/*)
-      find "$nm" -type l \( -lname '*/packages/*' -o -lname '*/apps/*' \) -delete
+    # Delete remaining workspace symlinks (packages/* and apps/*)
+    find "$nm" -type l \( -lname '*/packages/*' -o -lname '*/apps/*' \) -delete
 
-      # Clean up now-dangling .bin symlinks
-      find "$nm/.bin" -xtype l -delete
+    # Clean up now-dangling .bin symlinks
+    find "$nm/.bin" -xtype l -delete
 
-      # bun binary replaces node wrapper — bun-only
-      install -Dm755 $TMPDIR/pi $out/bin/pi
+    # bun binary replaces node wrapper — bun-only
+    install -Dm755 $TMPDIR/pi $out/bin/pi
 
-      # bun binary needs package.json next to PI_PACKAGE_DIR for VERSION
-      mkdir -p $out/share/pi
-      cp packages/coding-agent/package.json $out/share/pi/package.json
-      cp -r packages/coding-agent/dist/modes/interactive/theme $out/share/pi/theme 2>/dev/null || true
-      cp -r packages/coding-agent/dist/modes/interactive/assets $out/share/pi/assets 2>/dev/null || true
-      cp -r packages/coding-agent/dist/core/export-html $out/share/pi/export-html 2>/dev/null || true
+    # bun binary needs package.json next to PI_PACKAGE_DIR for VERSION
+    mkdir -p $out/share/pi
+    cp packages/coding-agent/package.json $out/share/pi/package.json
+    cp -r packages/coding-agent/dist/modes/interactive/theme $out/share/pi/theme 2>/dev/null || true
+    cp -r packages/coding-agent/dist/modes/interactive/assets $out/share/pi/assets 2>/dev/null || true
+    cp -r packages/coding-agent/dist/core/export-html $out/share/pi/export-html 2>/dev/null || true
 
-      installShellCompletion --cmd pi \
-        --bash ${./completion/pi.bash} \
-        --zsh ${./completion/pi.zsh}
-    ''
-    + lib.optionalString stdenvNoCC.hostPlatform.isDarwin ''
-      # Remove foreign Linux binaries that make audit-tmpdir try to inspect ELF
-      # RPATHs with patchelf
-      rm -rf \
-        "$nm/@anthropic-ai/sandbox-runtime/dist/vendor/seccomp" \
-        "$nm/@anthropic-ai/sandbox-runtime/vendor/seccomp"
-    '';
+    installShellCompletion --cmd pi \
+      --bash ${./completion/pi.bash} \
+      --zsh ${./completion/pi.zsh}
+  ''
+  + lib.optionalString stdenvNoCC.hostPlatform.isDarwin ''
+    # Remove foreign Linux binaries that make audit-tmpdir try to inspect ELF
+    # RPATHs with patchelf
+    rm -rf \
+      "$nm/@anthropic-ai/sandbox-runtime/dist/vendor/seccomp" \
+      "$nm/@anthropic-ai/sandbox-runtime/vendor/seccomp"
+  '';
 
   postFixup = ''
     wrapProgram $out/bin/pi --prefix PATH : ${

@@ -1,9 +1,10 @@
-{ self
-, config
-, pkgs
-, lib
-, username
-, ...
+{
+  self,
+  config,
+  pkgs,
+  lib,
+  username,
+  ...
 }:
 let
   cfg = config.module.sops;

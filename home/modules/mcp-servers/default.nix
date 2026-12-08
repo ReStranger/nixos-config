@@ -1,13 +1,13 @@
-{ config
-, lib
-, pkgs
-, ...
+{
+  config,
+  lib,
+  pkgs,
+  ...
 }:
 let
   cfg = config.module.mcp-servers;
 
-  inherit
-    (lib)
+  inherit (lib)
     concatStringsSep
     escapeShellArg
     escapeShellArgs
@@ -21,13 +21,22 @@ let
     optionalAttrs
     literalExpression
     ;
-  inherit (lib.types) submodule nullOr package str listOf attrsOf;
+  inherit (lib.types)
+    submodule
+    nullOr
+    package
+    str
+    listOf
+    attrsOf
+    ;
 
   serverType = submodule (
-    { config
-    , name
-    , ...
-    }: {
+    {
+      config,
+      name,
+      ...
+    }:
+    {
       options = {
         enable = mkEnableOption "MCP server ${name}";
 
@@ -110,55 +119,53 @@ let
     }
   );
 
-  mkExecStart = name: serverCfg:
+  mkExecStart =
+    name: serverCfg:
     let
       pkg =
-        if serverCfg.package == null
-        then throw "module.mcp-servers.servers.${name}.package must be set"
-        else serverCfg.package;
+        if serverCfg.package == null then
+          throw "module.mcp-servers.servers.${name}.package must be set"
+        else
+          serverCfg.package;
       secretExports = concatStringsSep "\n" (
-        mapAttrsToList
-          (
-            varName: secretPath: "export ${varName}=\"$(tr -d '\\n' <${escapeShellArg secretPath})\""
-          )
-          serverCfg.envSecrets
+        mapAttrsToList (
+          varName: secretPath: "export ${varName}=\"$(tr -d '\\n' <${escapeShellArg secretPath})\""
+        ) serverCfg.envSecrets
       );
     in
     "${pkgs.writeShellScript "${name}-start" ''
-    set -euo pipefail
-    ${secretExports}
-    exec ${escapeShellArg "${pkg}/bin/${serverCfg.command}"} ${escapeShellArgs serverCfg.args}
-  ''}";
+      set -euo pipefail
+      ${secretExports}
+      exec ${escapeShellArg "${pkg}/bin/${serverCfg.command}"} ${escapeShellArgs serverCfg.args}
+    ''}";
 
   enabledServers = filterAttrs (_: server: server.enable) cfg.servers;
 
   mkBaseService = name: serverCfg: {
-    Unit =
-      {
-        Description = "MCP server ${name}";
-      }
-      // optionalAttrs (serverCfg.after != [ ]) {
-        After = serverCfg.after;
-      }
-      // optionalAttrs (serverCfg.partOf != [ ]) {
-        PartOf = serverCfg.partOf;
-      };
+    Unit = {
+      Description = "MCP server ${name}";
+    }
+    // optionalAttrs (serverCfg.after != [ ]) {
+      After = serverCfg.after;
+    }
+    // optionalAttrs (serverCfg.partOf != [ ]) {
+      PartOf = serverCfg.partOf;
+    };
 
-    Service =
-      {
-        ExecStart = mkExecStart name serverCfg;
-        Restart = "on-failure";
-        Environment = mapAttrsToList (k: v: "${k}=${v}") serverCfg.env;
-      }
-      // optionalAttrs (serverCfg.envFile != null) {
-        EnvironmentFile = serverCfg.envFile;
-      }
-      // optionalAttrs (serverCfg.passEnvironment != [ ]) {
-        PassEnvironment = serverCfg.passEnvironment;
-      }
-      // optionalAttrs (serverCfg.workingDirectory != null) {
-        WorkingDirectory = serverCfg.workingDirectory;
-      };
+    Service = {
+      ExecStart = mkExecStart name serverCfg;
+      Restart = "on-failure";
+      Environment = mapAttrsToList (k: v: "${k}=${v}") serverCfg.env;
+    }
+    // optionalAttrs (serverCfg.envFile != null) {
+      EnvironmentFile = serverCfg.envFile;
+    }
+    // optionalAttrs (serverCfg.passEnvironment != [ ]) {
+      PassEnvironment = serverCfg.passEnvironment;
+    }
+    // optionalAttrs (serverCfg.workingDirectory != null) {
+      WorkingDirectory = serverCfg.workingDirectory;
+    };
 
     Install = {
       WantedBy = serverCfg.wantedBy;
@@ -191,13 +198,10 @@ in
   };
 
   config = mkIf cfg.enable {
-    assertions =
-      mapAttrsToList
-        (name: serverCfg: {
-          assertion = serverCfg.package != null;
-          message = "module.services.mcp-servers.servers.${name}.package must be set";
-        })
-        enabledServers;
+    assertions = mapAttrsToList (name: serverCfg: {
+      assertion = serverCfg.package != null;
+      message = "module.services.mcp-servers.servers.${name}.package must be set";
+    }) enabledServers;
 
     systemd.user.services = mapAttrs' mkService enabledServers;
   };

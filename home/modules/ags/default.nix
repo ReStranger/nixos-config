@@ -1,8 +1,9 @@
-{ config
-, pkgs
-, lib
-, inputs
-, ...
+{
+  config,
+  pkgs,
+  lib,
+  inputs,
+  ...
 }:
 let
   cfg = config.module.ags;
@@ -32,7 +33,8 @@ in
       # configDir = /home/${username}/.config/my-ags;
 
       # additional packages to add to gjs's runtime
-      extraPackages = with pkgs;
+      extraPackages =
+        with pkgs;
         [
           fzf
           gobject-introspection

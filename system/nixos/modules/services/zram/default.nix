@@ -1,11 +1,11 @@
-{ lib
-, config
-, ...
+{
+  lib,
+  config,
+  ...
 }:
 let
   cfg = config.module.services.zram;
-  inherit
-    (lib)
+  inherit (lib)
     mkEnableOption
     mkIf
     ;

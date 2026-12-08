@@ -1,15 +1,15 @@
-{ self
-, inputs
-, lib
-, config
-, options
-, username
-, ...
+{
+  self,
+  inputs,
+  lib,
+  config,
+  options,
+  username,
+  ...
 }:
 let
   cfg = config.module.nix-config;
-  inherit
-    (lib)
+  inherit (lib)
     mkEnableOption
     mkForce
     mkIf
@@ -48,46 +48,45 @@ in
     nixpkgs.config.allowUnfree = true;
 
     # Nix package manager settings
-    nix =
-      {
-        registry = {
-          s.flake = inputs.self;
-          nixpkgs = {
-            flake = inputs.self;
-            to = lib.mkForce {
-              type = "path";
-              path = inputs.self.outPath;
-            };
+    nix = {
+      registry = {
+        s.flake = inputs.self;
+        nixpkgs = {
+          flake = inputs.self;
+          to = lib.mkForce {
+            type = "path";
+            path = inputs.self.outPath;
           };
         };
-
-        extraOptions = ''
-          !include ${config.sops.templates.nix-github.path}
-        '';
-
-        settings = {
-          eval-cores = "0";
-          lazy-trees = true;
-          connect-timeout = 30;
-          warn-dirty = false;
-          auto-optimise-store = false;
-          builders-use-substitutes = true;
-
-          allowed-users = [ "@wheel" ];
-
-          trusted-users = [ username ];
-
-          substituters = mkForce [
-            "http://127.0.0.1:${toString config.module.services.ncro.port}"
-          ];
-        };
-      }
-      // optionalAttrs (options.nix ? optimise) {
-        optimise = {
-          automatic = true;
-          dates = [ "weekly" ];
-          persistent = true;
-        };
       };
+
+      extraOptions = ''
+        !include ${config.sops.templates.nix-github.path}
+      '';
+
+      settings = {
+        eval-cores = "0";
+        lazy-trees = true;
+        connect-timeout = 30;
+        warn-dirty = false;
+        auto-optimise-store = false;
+        builders-use-substitutes = true;
+
+        allowed-users = [ "@wheel" ];
+
+        trusted-users = [ username ];
+
+        substituters = mkForce [
+          "http://127.0.0.1:${toString config.module.services.ncro.port}"
+        ];
+      };
+    }
+    // optionalAttrs (options.nix ? optimise) {
+      optimise = {
+        automatic = true;
+        dates = [ "weekly" ];
+        persistent = true;
+      };
+    };
   };
 }

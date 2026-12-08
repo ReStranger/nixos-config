@@ -1,13 +1,13 @@
-{ lib
-, config
-, pkgs
-, hostname
-, ...
+{
+  lib,
+  config,
+  pkgs,
+  hostname,
+  ...
 }:
 let
   cfg = config.module.services.network;
-  inherit
-    (lib)
+  inherit (lib)
     mkEnableOption
     mkIf
     mkPackageOption

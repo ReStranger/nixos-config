@@ -1,13 +1,13 @@
-{ lib
-, config
-, pkgs
-, username
-, ...
+{
+  lib,
+  config,
+  pkgs,
+  username,
+  ...
 }:
 let
   cfg = config.module.programs.corectrl;
-  inherit
-    (lib)
+  inherit (lib)
     mkEnableOption
     mkIf
     getExe'

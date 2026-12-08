@@ -7,9 +7,10 @@
   };
 
   outputs =
-    { nixpkgs
-    , flake-utils
-    , ...
+    {
+      nixpkgs,
+      flake-utils,
+      ...
     }:
     flake-utils.lib.eachDefaultSystem (
       system:
@@ -23,7 +24,8 @@
         };
       in
       {
-        devShell = with pkgs;
+        devShell =
+          with pkgs;
           mkShell {
             buildInputs = [ ];
           };

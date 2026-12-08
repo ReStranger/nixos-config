@@ -1,12 +1,12 @@
-{ lib
-, config
-, pkgs
-, ...
+{
+  lib,
+  config,
+  pkgs,
+  ...
 }:
 let
   cfg = config.module.services.zapret-config;
-  inherit
-    (lib)
+  inherit (lib)
     mkEnableOption
     mkIf
     mkPackageOption
@@ -116,11 +116,7 @@ in
       wants = [ "network-online.target" ];
       wantedBy = [ "multi-user.target" ];
       path = with pkgs; [
-        (
-          if cfg.firewallType == "iptables"
-          then iptables
-          else nftables
-        )
+        (if cfg.firewallType == "iptables" then iptables else nftables)
         gawk
         ipset
         sysctl
@@ -138,11 +134,7 @@ in
         EnvironmentFile = pkgs.writeText "${cfg.package.pname}-environment" (concatStrings [
           ''
             FWTYPE=${cfg.firewallType}
-            DISABLE_IPV6=${
-              if cfg.disableIpv6
-              then "1"
-              else "0"
-            }
+            DISABLE_IPV6=${if cfg.disableIpv6 then "1" else "0"}
           ''
           cfg.settings
         ]);

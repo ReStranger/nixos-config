@@ -1,12 +1,12 @@
-{ config
-, lib
-, pkgs
-, ...
+{
+  config,
+  lib,
+  pkgs,
+  ...
 }:
 let
   cfg = config.module.pi-coding-agent;
-  inherit
-    (lib)
+  inherit (lib)
     fixedWidthString
     mkIf
     toHexString
@@ -19,30 +19,27 @@ let
   channel = name: axis: builtins.fromJSON colors."${name}-dec-${axis}";
 
   # Mix two base16 colours in sRGB space, `weight` being the share of `to`.
-  mix = weight: from: to:
+  mix =
+    weight: from: to:
     let
-      hex = axis:
-        fixedWidthString 2 "0" (toHexString (builtins.floor (255.0
-          * (
-          (1.0 - weight)
-            * channel from axis
-            + weight * channel to axis
-        ))));
+      hex =
+        axis:
+        fixedWidthString 2 "0" (
+          toHexString (
+            builtins.floor (255.0 * ((1.0 - weight) * channel from axis + weight * channel to axis))
+          )
+        );
     in
     "#${hex "r"}${hex "g"}${hex "b"}";
 
   # Perceived brightness of a base16 colour, from 0 to 1.
-  brightness = name:
-    0.2126
-    * channel name "r"
-    + 0.7152 * channel name "g"
-    + 0.0722 * channel name "b";
+  brightness =
+    name: 0.2126 * channel name "r" + 0.7152 * channel name "g" + 0.0722 * channel name "b";
 
   mkPiTheme =
     let
       # `colors.withHashtag` is `colors` with every value prefixed by `#`.
-      inherit
-        (colors.withHashtag)
+      inherit (colors.withHashtag)
         base00
         base01
         base03
@@ -93,10 +90,7 @@ let
       # Pi has to be told whether the scheme is light or dark.
       # `stylix.polarity` cannot answer that, as it is only a hint to the
       # palette generator and defaults to `either`.
-      appearance =
-        if brightness "base00" < brightness "base05"
-        then "dark"
-        else "light";
+      appearance = if brightness "base00" < brightness "base05" then "dark" else "light";
 
       inherit vars;
 

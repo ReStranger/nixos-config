@@ -1,6 +1,6 @@
-_:
-{
-  perSystem = { pkgs, ... }:
+_: {
+  perSystem =
+    { pkgs, ... }:
     let
       # Warning (from forked gist, was added August 1st 2018):
       # The hardened NixOS kernel disables 32 bit emulation, which made me run into multiple "Exec format error" errors.
@@ -13,8 +13,8 @@ _:
       #   https://wiki.lineageos.org/devices/bacon/build
       android-fhs-env = pkgs.buildFHSEnv {
         name = "android-env";
-        targetPkgs = pkgs:
-          with pkgs; [
+        targetPkgs =
+          pkgs: with pkgs; [
             # android-tools
             # libxcrypt-legacy # libcrypt.so.1
             freetype # libfreetype.so.6
@@ -63,8 +63,8 @@ _:
             # xml2
             zip
           ];
-        multiPkgs = pkgs:
-          with pkgs; [
+        multiPkgs =
+          pkgs: with pkgs; [
             zlib
             # libc
             # libcxx
@@ -112,25 +112,27 @@ _:
       };
       kernel-fhs-env = pkgs.buildFHSEnv {
         name = "kernel-build-env";
-        targetPkgs = pkgs: (
-          with pkgs;
-          [
-            pkg-config
-            clang
-            lld
-            llvm
+        targetPkgs =
+          pkgs:
+          (
+            with pkgs;
+            [
+              pkg-config
+              clang
+              lld
+              llvm
 
-            ncurses
-            elfutils
-            zlib
+              ncurses
+              elfutils
+              zlib
 
-            ccache
-            git
-            git-repo
-            git-lfs
-          ]
-          ++ pkgs.linux.nativeBuildInputs
-        );
+              ccache
+              git
+              git-repo
+              git-lfs
+            ]
+            ++ pkgs.linux.nativeBuildInputs
+          );
         profile = ''
           export LLVM=1
           export LLVM_IAS=1

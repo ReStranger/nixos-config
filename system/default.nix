@@ -1,11 +1,12 @@
-{ self
-, lib
-, inputs
-, machineDir
-, hostType
-, platform ? null
-, stateVersion ? null
-, ...
+{
+  self,
+  lib,
+  inputs,
+  machineDir,
+  hostType,
+  platform ? null,
+  stateVersion ? null,
+  ...
 }:
 let
   inherit (lib) optional;
@@ -16,13 +17,12 @@ let
   machineModulesPathExist = builtins.pathExists machineModulesPath;
 in
 {
-  imports =
-    [
-      "${self}/modules"
-      "${self}/system/${hostType}/modules"
-    ]
-    ++ optional machineConfigurationPathExist machineConfigurationPath
-    ++ optional machineModulesPathExist machineModulesPath;
+  imports = [
+    "${self}/modules"
+    "${self}/system/${hostType}/modules"
+  ]
+  ++ optional machineConfigurationPathExist machineConfigurationPath
+  ++ optional machineModulesPathExist machineModulesPath;
 
   module.nix-config.enable = true;
   system = { inherit stateVersion; };

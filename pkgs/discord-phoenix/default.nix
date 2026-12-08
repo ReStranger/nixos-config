@@ -1,7 +1,7 @@
-{ stdenv
-, buildFHSEnv
-, callPackage
-,
+{
+  stdenv,
+  buildFHSEnv,
+  callPackage,
 }:
 let
   unwrapped = callPackage ./unwrapped.nix { };

@@ -1,9 +1,10 @@
-{ config
-, lib
-, pkgs
-, isLinux
-, hyprlandEnable
-, ...
+{
+  config,
+  lib,
+  pkgs,
+  isLinux,
+  hyprlandEnable,
+  ...
 }:
 let
   cfg = config.module.zen-browser;
@@ -34,10 +35,7 @@ in
           };
 
           mkExtensionSettings = builtins.mapAttrs (
-            _: entry:
-              if builtins.isAttrs entry
-              then entry
-              else mkExtensionEntry entry
+            _: entry: if builtins.isAttrs entry then entry else mkExtensionEntry entry
           );
         in
         {

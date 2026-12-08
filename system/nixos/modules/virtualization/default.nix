@@ -1,9 +1,10 @@
-{ lib
-, config
-, username
-, pkgs
-, isWorkstation
-, ...
+{
+  lib,
+  config,
+  username,
+  pkgs,
+  isWorkstation,
+  ...
 }:
 let
   cfg = config.module.virtualisation;

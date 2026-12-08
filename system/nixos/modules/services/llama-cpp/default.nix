@@ -1,12 +1,20 @@
-{ lib
-, config
-, pkgs
-, ...
+{
+  lib,
+  config,
+  pkgs,
+  ...
 }:
 let
   cfg = config.module.services.llama-cpp;
   inherit (lib) mkEnableOption mkIf mkOption;
-  inherit (lib.types) anything attrsOf ints package port str;
+  inherit (lib.types)
+    anything
+    attrsOf
+    ints
+    package
+    port
+    str
+    ;
 in
 {
   options.module.services.llama-cpp = {
@@ -47,13 +55,12 @@ in
       enable = true;
       inherit (cfg) package;
       openFirewall = config.networking.firewall.enable;
-      settings =
-        {
-          inherit (cfg) host;
-          inherit (cfg) port;
-          inherit (cfg) parallel;
-        }
-        // cfg.extraSettings;
+      settings = {
+        inherit (cfg) host;
+        inherit (cfg) port;
+        inherit (cfg) parallel;
+      }
+      // cfg.extraSettings;
     };
 
     # Fix shader cache path and relax hardening for GPU

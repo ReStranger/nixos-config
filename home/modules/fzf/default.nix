@@ -1,11 +1,17 @@
-{ config
-, lib
-, pkgs
-, ...
+{
+  config,
+  lib,
+  pkgs,
+  ...
 }:
 let
   cfg = config.module.fzf;
-  inherit (lib) mkEnableOption mkIf mkForce getExe;
+  inherit (lib)
+    mkEnableOption
+    mkIf
+    mkForce
+    getExe
+    ;
 in
 {
   options.module.fzf = {

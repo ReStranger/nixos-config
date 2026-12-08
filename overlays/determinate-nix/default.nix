@@ -23,7 +23,9 @@ in
         wrapProgram $out/bin/nix-update \
           --run ${final.lib.escapeShellArg ''export NIX_CONFIG="''${NIX_CONFIG:+$NIX_CONFIG$'\n'}lazy-trees = false"''}
       '';
-      passthru = (unwrapped.passthru or { }) // { inherit unwrapped; };
+      passthru = (unwrapped.passthru or { }) // {
+        inherit unwrapped;
+      };
       inherit (unwrapped) meta;
     };
   nix-direnv = withNix prev.nix-direnv { };

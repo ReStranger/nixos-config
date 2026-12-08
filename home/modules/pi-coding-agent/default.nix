@@ -1,11 +1,17 @@
-{ config
-, lib
-, pkgs
-, ...
+{
+  config,
+  lib,
+  pkgs,
+  ...
 }:
 let
   cfg = config.module.pi-coding-agent;
-  inherit (lib) mkEnableOption mkIf getExe getVersion;
+  inherit (lib)
+    mkEnableOption
+    mkIf
+    getExe
+    getVersion
+    ;
 in
 {
   imports = [ ./stylix.nix ];
@@ -22,10 +28,22 @@ in
       package = pkgs.pi-bun;
       configDir = "${config.xdg.configHome}/pi/agent";
       keybindings = {
-        "tui.select.up" = [ "up" "ctrl+k" ];
-        "tui.select.down" = [ "down" "ctrl+j" ];
-        "tui.select.pageUp" = [ "pageUp" "ctrl+u" ];
-        "tui.select.pageDown" = [ "pageDown" "ctrl+d" ];
+        "tui.select.up" = [
+          "up"
+          "ctrl+k"
+        ];
+        "tui.select.down" = [
+          "down"
+          "ctrl+j"
+        ];
+        "tui.select.pageUp" = [
+          "pageUp"
+          "ctrl+u"
+        ];
+        "tui.select.pageDown" = [
+          "pageDown"
+          "ctrl+d"
+        ];
       };
       settings = {
         lastChangelogVersion = getVersion pkgs.pi-bun;
@@ -54,7 +72,10 @@ in
         collapseChangelog = true;
         cacheWarming = "streaming";
 
-        defaultTools = [ "+codemode" "+tool_search" ];
+        defaultTools = [
+          "+codemode"
+          "+tool_search"
+        ];
         "codemode.mode" = "on";
         "codemode.inlineBudget" = 6000;
 
@@ -122,7 +143,9 @@ in
           askTimeoutMs = 30000;
           doublePressToConfirm = false;
           "*" = "ask";
-          path = { "**" = "allow"; };
+          path = {
+            "**" = "allow";
+          };
           bash = {
             "*" = "ask";
             "npm publish*" = "deny";
@@ -132,7 +155,9 @@ in
             "git push * --force*" = "deny";
             "git push * -f*" = "deny";
           };
-          external_directory = { "*" = "ask"; };
+          external_directory = {
+            "*" = "ask";
+          };
           external_directory_read = {
             "*" = "ask";
             "/nix/store/*" = "allow";

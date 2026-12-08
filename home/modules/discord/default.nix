@@ -1,8 +1,9 @@
-{ config
-, lib
-, pkgs
-, hyprlandEnable
-, ...
+{
+  config,
+  lib,
+  pkgs,
+  hyprlandEnable,
+  ...
 }:
 let
   cfg = config.module.discord;

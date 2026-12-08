@@ -1,10 +1,10 @@
-{ lib
-, buildNpmPackage
-, fetchzip
-, nodejs
-, nix-update
-, writeShellApplication
-,
+{
+  lib,
+  buildNpmPackage,
+  fetchzip,
+  nodejs,
+  nix-update,
+  writeShellApplication,
 }:
 buildNpmPackage (finalAttrs: {
   pname = "freebuff";

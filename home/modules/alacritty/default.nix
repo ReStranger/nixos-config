@@ -1,11 +1,11 @@
-{ config
-, lib
-, ...
+{
+  config,
+  lib,
+  ...
 }:
 let
   cfg = config.module.alacritty;
-  inherit
-    (lib)
+  inherit (lib)
     mkEnableOption
     mkOption
     mkForce

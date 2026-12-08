@@ -1,58 +1,58 @@
-{ stdenv
-, lib
-, cacert
-, curl
-, runCommandLocal
-, unzip
-, appimageTools
-, addDriverRunpath
-, dbus
-, libGLU
-, libdrm
-, libarchive
-, libxcrypt
-, libxkbfile
-, libxcb-cursor
-, libxcb-util
-, libxcb-image
-, libxcb-keysyms
-, libxcb-render-util
-, libxcb-wm
-, libxcomposite
-, libxcursor
-, libxdamage
-, libxext
-, libxfixes
-, libxi
-, libxinerama
-, libxrandr
-, libxrender
-, libxt
-, libxtst
-, libxxf86vm
-, libx11
-, libsm
-, libice
-, libxcb
-, buildFHSEnv
-, bash
-, writeText
-, writeShellScript
-, ocl-icd
-, xkeyboard_config
-, glib
-, python3
-, aprutil
-, makeDesktopItem
-, copyDesktopItems
-, jq
-, perl
-, krb5
-, nss
-, studioVariant ? true
-, common-updater-scripts
-, writeShellApplication
-,
+{
+  stdenv,
+  lib,
+  cacert,
+  curl,
+  runCommandLocal,
+  unzip,
+  appimageTools,
+  addDriverRunpath,
+  dbus,
+  libGLU,
+  libdrm,
+  libarchive,
+  libxcrypt,
+  libxkbfile,
+  libxcb-cursor,
+  libxcb-util,
+  libxcb-image,
+  libxcb-keysyms,
+  libxcb-render-util,
+  libxcb-wm,
+  libxcomposite,
+  libxcursor,
+  libxdamage,
+  libxext,
+  libxfixes,
+  libxi,
+  libxinerama,
+  libxrandr,
+  libxrender,
+  libxt,
+  libxtst,
+  libxxf86vm,
+  libx11,
+  libsm,
+  libice,
+  libxcb,
+  buildFHSEnv,
+  bash,
+  writeText,
+  writeShellScript,
+  ocl-icd,
+  xkeyboard_config,
+  glib,
+  python3,
+  aprutil,
+  makeDesktopItem,
+  copyDesktopItems,
+  jq,
+  perl,
+  krb5,
+  nss,
+  studioVariant ? true,
+  common-updater-scripts,
+  writeShellApplication,
 }:
 let
   davinci = stdenv.mkDerivation rec {
@@ -78,9 +78,10 @@ let
           outputHashMode = "recursive";
           outputHashAlgo = "sha256";
           outputHash =
-            if studioVariant
-            then "sha256-q0jfP/DtroK7Dzj/BiB1JmYPihCma/OgcGmQOE/uwGY="
-            else "sha256-JM/V449KUEXuQmRpyQC2z9DRmID7hJ3Mnt5N6p/HOXA=";
+            if studioVariant then
+              "sha256-q0jfP/DtroK7Dzj/BiB1JmYPihCma/OgcGmQOE/uwGY="
+            else
+              "sha256-JM/V449KUEXuQmRpyQC2z9DRmID7hJ3Mnt5N6p/HOXA=";
 
           impureEnvVars = lib.fetchers.proxyImpureEnvVars;
 
@@ -207,83 +208,82 @@ let
       ${lib.getExe perl} -pi -e 's/\x74\x11\xe8\x21\x23\x00\x00/\xeb\x11\xe8\x21\x23\x00\x00/g' $out/bin/resolve
     '';
 
-    desktopItems =
-      [
-        (makeDesktopItem {
-          name = "davinci-resolve${lib.optionalString studioVariant "-studio"}";
-          desktopName = "Davinci Resolve${lib.optionalString studioVariant " Studio"}";
-          genericName = "Video Editor";
-          exec = "env QT_QPA_PLATFORM=xcb davinci-resolve${lib.optionalString studioVariant "-studio"}";
-          icon = "davinci-resolve${lib.optionalString studioVariant "-studio"}";
-          comment = "Professional video editing, color, effects and audio post-processing";
-          categories = [
-            "AudioVideo"
-            "AudioVideoEditing"
-            "Video"
-            "Graphics"
-          ];
-          startupWMClass = "resolve";
-        })
-        (makeDesktopItem {
-          name = "blackmagicraw-player";
-          desktopName = "Blackmagic RAW Player";
-          exec = "blackmagicraw-player %f";
-          icon = "blackmagicraw-player";
-          mimeTypes = [
-            "application/x-braw-clip"
-            "application/x-braw-sidecar"
-          ];
-          categories = [
-            "Video"
-            "AudioVideo"
-          ];
-        })
-        (makeDesktopItem {
-          name = "blackmagicraw-speedtest";
-          desktopName = "Blackmagic RAW Speed Test";
-          exec = "blackmagicraw-speedtest";
-          icon = "blackmagicraw-speedtest";
-          categories = [
-            "Video"
-            "AudioVideo"
-          ];
-        })
-        (makeDesktopItem {
-          name = "davinci-control-panels-setup";
-          desktopName = "DaVinci Control Panels Setup";
-          exec = "davinci-control-panels-setup";
-          icon = "davinci-control-panels-setup";
-          categories = [ "Settings" ];
-        })
-        (makeDesktopItem {
-          name = "davinci-fairlight-studio-utility";
-          desktopName = "Fairlight Studio Utility";
-          exec = "davinci-fairlight-studio-utility";
-          icon = "davinci-resolve${lib.optionalString studioVariant "-studio"}";
-          categories = [
-            "AudioVideo"
-            "Audio"
-          ];
-        })
-      ]
-      ++ lib.optional studioVariant (makeDesktopItem {
-        name = "davinci-remote-monitor";
-        desktopName = "DaVinci Remote Monitor";
-        exec = "davinci-remote-monitor";
-        icon = "davinci-remote-monitor";
-        comment = "DaVinci Remote Monitor";
+    desktopItems = [
+      (makeDesktopItem {
+        name = "davinci-resolve${lib.optionalString studioVariant "-studio"}";
+        desktopName = "Davinci Resolve${lib.optionalString studioVariant " Studio"}";
+        genericName = "Video Editor";
+        exec = "env QT_QPA_PLATFORM=xcb davinci-resolve${lib.optionalString studioVariant "-studio"}";
+        icon = "davinci-resolve${lib.optionalString studioVariant "-studio"}";
+        comment = "Professional video editing, color, effects and audio post-processing";
         categories = [
           "AudioVideo"
+          "AudioVideoEditing"
           "Video"
+          "Graphics"
         ];
-      });
+        startupWMClass = "resolve";
+      })
+      (makeDesktopItem {
+        name = "blackmagicraw-player";
+        desktopName = "Blackmagic RAW Player";
+        exec = "blackmagicraw-player %f";
+        icon = "blackmagicraw-player";
+        mimeTypes = [
+          "application/x-braw-clip"
+          "application/x-braw-sidecar"
+        ];
+        categories = [
+          "Video"
+          "AudioVideo"
+        ];
+      })
+      (makeDesktopItem {
+        name = "blackmagicraw-speedtest";
+        desktopName = "Blackmagic RAW Speed Test";
+        exec = "blackmagicraw-speedtest";
+        icon = "blackmagicraw-speedtest";
+        categories = [
+          "Video"
+          "AudioVideo"
+        ];
+      })
+      (makeDesktopItem {
+        name = "davinci-control-panels-setup";
+        desktopName = "DaVinci Control Panels Setup";
+        exec = "davinci-control-panels-setup";
+        icon = "davinci-control-panels-setup";
+        categories = [ "Settings" ];
+      })
+      (makeDesktopItem {
+        name = "davinci-fairlight-studio-utility";
+        desktopName = "Fairlight Studio Utility";
+        exec = "davinci-fairlight-studio-utility";
+        icon = "davinci-resolve${lib.optionalString studioVariant "-studio"}";
+        categories = [
+          "AudioVideo"
+          "Audio"
+        ];
+      })
+    ]
+    ++ lib.optional studioVariant (makeDesktopItem {
+      name = "davinci-remote-monitor";
+      desktopName = "DaVinci Remote Monitor";
+      exec = "davinci-remote-monitor";
+      icon = "davinci-remote-monitor";
+      comment = "DaVinci Remote Monitor";
+      categories = [
+        "AudioVideo"
+        "Video"
+      ];
+    });
   };
 in
 buildFHSEnv {
   inherit (davinci) pname version;
 
-  targetPkgs = pkgs:
-    with pkgs; [
+  targetPkgs =
+    pkgs: with pkgs; [
       alsa-lib
       aprutil
       bzip2
@@ -350,35 +350,37 @@ buildFHSEnv {
   ];
 
   runScript = "${bash}/bin/bash ${writeText "davinci-wrapper" ''
-      export QT_XKB_CONFIG_ROOT="${xkeyboard_config}/share/X11/xkb"
-      export QT_PLUGIN_PATH="${davinci}/libs/plugins:$QT_PLUGIN_PATH"
-      export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib:/usr/lib32:${davinci}/libs
-      export QT_QPA_PLATFORM="''${QT_QPA_PLATFORM:-xcb}"
+    export QT_XKB_CONFIG_ROOT="${xkeyboard_config}/share/X11/xkb"
+    export QT_PLUGIN_PATH="${davinci}/libs/plugins:$QT_PLUGIN_PATH"
+    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib:/usr/lib32:${davinci}/libs
+    export QT_QPA_PLATFORM="''${QT_QPA_PLATFORM:-xcb}"
 
-      if [ $# -gt 0 ]; then
-        exec "$@"
-      else
-        exec ${davinci}/bin/resolve
-      fi
-    ''}";
+    if [ $# -gt 0 ]; then
+      exec "$@"
+    else
+      exec ${davinci}/bin/resolve
+    fi
+  ''}";
 
   extraInstallCommands =
     let
       execName = "davinci-resolve${lib.optionalString studioVariant "-studio"}";
-      mkWrapper = name: bin:
+      mkWrapper =
+        name: bin:
         writeShellScript name ''
           exec "$(dirname "$0")/${execName}" ${bin} "$@"
         '';
-      wrappers =
-        {
-          "blackmagicraw-player" = "${davinci}/BlackmagicRAWPlayer/BlackmagicRAWPlayer";
-          "blackmagicraw-speedtest" = "${davinci}/BlackmagicRAWSpeedTest/BlackmagicRAWSpeedTest";
-          "davinci-control-panels-setup" = ''"${davinci}/DaVinci Control Panels Setup/DaVinci Control Panels Setup"'';
-          "davinci-fairlight-studio-utility" = ''"${davinci}/Fairlight Studio Utility/Fairlight Studio Utility"'';
-        }
-        // lib.optionalAttrs studioVariant {
-          "davinci-remote-monitor" = ''"${davinci}/bin/DaVinci Remote Monitor"'';
-        };
+      wrappers = {
+        "blackmagicraw-player" = "${davinci}/BlackmagicRAWPlayer/BlackmagicRAWPlayer";
+        "blackmagicraw-speedtest" = "${davinci}/BlackmagicRAWSpeedTest/BlackmagicRAWSpeedTest";
+        "davinci-control-panels-setup" =
+          ''"${davinci}/DaVinci Control Panels Setup/DaVinci Control Panels Setup"'';
+        "davinci-fairlight-studio-utility" =
+          ''"${davinci}/Fairlight Studio Utility/Fairlight Studio Utility"'';
+      }
+      // lib.optionalAttrs studioVariant {
+        "davinci-remote-monitor" = ''"${davinci}/bin/DaVinci Remote Monitor"'';
+      };
     in
     ''
       mkdir -p $out/share/applications
@@ -396,8 +398,7 @@ buildFHSEnv {
       ${lib.concatStringsSep "\n" (
         lib.mapAttrsToList (name: bin: ''
           ln -s ${mkWrapper name bin} $out/bin/${name}
-        '')
-        wrappers
+        '') wrappers
       )}
 
       mkdir -p $out/share/mime/packages
@@ -410,35 +411,34 @@ buildFHSEnv {
       ln -s ${davinci}/lib/udev/rules.d/99-DavinciPanel.rules $out/lib/udev/rules.d/
     '';
 
-  passthru =
-    {
-      inherit davinci;
-    }
-    // lib.optionalAttrs (!studioVariant) {
-      updateScript = lib.getExe (writeShellApplication {
-        name = "update-davinci-resolve";
-        runtimeInputs = [
-          curl
-          jq
-          common-updater-scripts
-        ];
-        text = ''
-          set -o errexit
-          drv=pkgs/by-name/da/davinci-resolve/package.nix
-          currentVersion=${lib.escapeShellArg davinci.version}
-          downloadsJSON="$(curl --fail --silent https://www.blackmagicdesign.com/api/support/us/downloads.json)"
+  passthru = {
+    inherit davinci;
+  }
+  // lib.optionalAttrs (!studioVariant) {
+    updateScript = lib.getExe (writeShellApplication {
+      name = "update-davinci-resolve";
+      runtimeInputs = [
+        curl
+        jq
+        common-updater-scripts
+      ];
+      text = ''
+        set -o errexit
+        drv=pkgs/by-name/da/davinci-resolve/package.nix
+        currentVersion=${lib.escapeShellArg davinci.version}
+        downloadsJSON="$(curl --fail --silent https://www.blackmagicdesign.com/api/support/us/downloads.json)"
 
-          latestLinuxVersion="$(echo "$downloadsJSON" | jq '[.downloads[] | select(.urls.Linux) | .urls.Linux[] | select(.downloadTitle | test("DaVinci Resolve")) | .downloadTitle]' | grep -oP 'DaVinci Resolve \K\d+\.\d+(\.\d+)?' | sort | tail -n 1)"
-          update-source-version davinci-resolve "$latestLinuxVersion" --source-key=davinci.src
+        latestLinuxVersion="$(echo "$downloadsJSON" | jq '[.downloads[] | select(.urls.Linux) | .urls.Linux[] | select(.downloadTitle | test("DaVinci Resolve")) | .downloadTitle]' | grep -oP 'DaVinci Resolve \K\d+\.\d+(\.\d+)?' | sort | tail -n 1)"
+        update-source-version davinci-resolve "$latestLinuxVersion" --source-key=davinci.src
 
-          # Since the standard and studio both use the same version we need to reset it before updating studio
-          sed -i -e "s/""$latestLinuxVersion""/""$currentVersion""/" "$drv"
+        # Since the standard and studio both use the same version we need to reset it before updating studio
+        sed -i -e "s/""$latestLinuxVersion""/""$currentVersion""/" "$drv"
 
-          latestStudioLinuxVersion="$(echo "$downloadsJSON" | jq '[.downloads[] | select(.urls.Linux) | .urls.Linux[] | select(.downloadTitle | test("DaVinci Resolve")) | .downloadTitle]' | grep -oP 'DaVinci Resolve Studio \K\d+\.\d+(\.\d+)?' | sort | tail -n 1)"
-          update-source-version davinci-resolve-studio "$latestStudioLinuxVersion" --source-key=davinci.src
-        '';
-      });
-    };
+        latestStudioLinuxVersion="$(echo "$downloadsJSON" | jq '[.downloads[] | select(.urls.Linux) | .urls.Linux[] | select(.downloadTitle | test("DaVinci Resolve")) | .downloadTitle]' | grep -oP 'DaVinci Resolve Studio \K\d+\.\d+(\.\d+)?' | sort | tail -n 1)"
+        update-source-version davinci-resolve-studio "$latestStudioLinuxVersion" --source-key=davinci.src
+      '';
+    });
+  };
 
   meta = with lib; {
     description = "Professional video editing, color, effects and audio post-processing";

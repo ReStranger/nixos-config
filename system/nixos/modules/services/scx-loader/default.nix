@@ -1,6 +1,7 @@
-{ lib
-, config
-, ...
+{
+  lib,
+  config,
+  ...
 }:
 let
   cfg = config.module.services.scx-loader;
@@ -14,11 +15,35 @@ in
       config = {
         default_sched = "scx_lavd";
         scheds.scx_lavd = {
-          auto_mode = [ "--autopilot" "--pinned-slice-us" "500" ];
-          gaming_mode = [ "--performance" "--pinned-slice-us" "500" ];
-          lowlatency_mode = [ "--performance" "--pinned-slice-us" "500" ];
-          powersave_mode = [ "--powersave" "--pinned-slice-us" "500" ];
-          server_mode = [ "--performance" "--slice-min-us" "3000" "--slice-max-us" "10000" "--pinned-slice-us" "3000" ];
+          auto_mode = [
+            "--autopilot"
+            "--pinned-slice-us"
+            "500"
+          ];
+          gaming_mode = [
+            "--performance"
+            "--pinned-slice-us"
+            "500"
+          ];
+          lowlatency_mode = [
+            "--performance"
+            "--pinned-slice-us"
+            "500"
+          ];
+          powersave_mode = [
+            "--powersave"
+            "--pinned-slice-us"
+            "500"
+          ];
+          server_mode = [
+            "--performance"
+            "--slice-min-us"
+            "3000"
+            "--slice-max-us"
+            "10000"
+            "--pinned-slice-us"
+            "3000"
+          ];
         };
       };
     };

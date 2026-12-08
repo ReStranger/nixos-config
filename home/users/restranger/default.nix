@@ -1,9 +1,10 @@
-{ pkgs
-, lib
-, isWorkstation
-, isLinux
-, hyprlandEnable ? false
-, ...
+{
+  pkgs,
+  lib,
+  isWorkstation,
+  isLinux,
+  hyprlandEnable ? false,
+  ...
 }:
 let
   inherit (lib) optionalAttrs;
@@ -53,19 +54,26 @@ in
             MCP_NIXOS_PATH = "/mcp";
           };
         };
-        playwright =
-          {
-            enable = true;
-            package = pkgs.playwright-mcp;
-            args = [ "--host" "127.0.0.1" "--port" "3230" ];
-          }
-          // optionalAttrs isWorkstation {
-            env.PLAYWRIGHT_MCP_HEADLESS = "false";
-            passEnvironment = [ "DISPLAY" "WAYLAND_DISPLAY" ];
-            wantedBy = [ "graphical-session.target" ];
-            after = [ "graphical-session.target" ];
-            partOf = [ "graphical-session.target" ];
-          };
+        playwright = {
+          enable = true;
+          package = pkgs.playwright-mcp;
+          args = [
+            "--host"
+            "127.0.0.1"
+            "--port"
+            "3230"
+          ];
+        }
+        // optionalAttrs isWorkstation {
+          env.PLAYWRIGHT_MCP_HEADLESS = "false";
+          passEnvironment = [
+            "DISPLAY"
+            "WAYLAND_DISPLAY"
+          ];
+          wantedBy = [ "graphical-session.target" ];
+          after = [ "graphical-session.target" ];
+          partOf = [ "graphical-session.target" ];
+        };
       };
     };
     obs-studio.enable = isWorkstation;

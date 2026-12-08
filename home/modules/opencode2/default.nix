@@ -1,13 +1,13 @@
-{ config
-, lib
-, pkgs
-, ...
+{
+  config,
+  lib,
+  pkgs,
+  ...
 }:
 let
   cfg = config.module.opencode2;
 
-  inherit
-    (lib)
+  inherit (lib)
     getName
     getVersion
     isPath
@@ -23,7 +23,18 @@ let
     mapAttrs'
     ;
 
-  inherit (lib.types) nullOr package listOf bool either lines path attrsOf oneOf str;
+  inherit (lib.types)
+    nullOr
+    package
+    listOf
+    bool
+    either
+    lines
+    path
+    attrsOf
+    oneOf
+    str
+    ;
   inherit (lib.hm.strings) isPathLike;
   inherit (lib.hm.mcp) renderEnv transformMcpServer;
 
@@ -234,24 +245,20 @@ let
     };
   };
 
-  toOpencodeShape = server:
+  toOpencodeShape =
+    server:
     let
       isRemote = server ? url && server.url != null;
       renderedEnv = renderEnv (p: "{file:${p}}") (server.env or { });
     in
-    optionalAttrs (server.enabled or null != null)
-      {
-        inherit (server) enabled;
-      }
+    optionalAttrs (server.enabled or null != null) {
+      inherit (server) enabled;
+    }
     // {
-      type =
-        if isRemote
-        then "remote"
-        else "local";
+      type = if isRemote then "remote" else "local";
     }
     // (
-      if isRemote
-      then
+      if isRemote then
         {
           inherit (server) url;
         }
@@ -268,39 +275,36 @@ let
     );
 
   transformedMcpServers =
-    if cfg.enableMcpIntegration && config.programs.mcp.enable && config.programs.mcp.servers != { }
-    then
-      mapAttrs
-        (
-          _: server:
-            transformMcpServer {
-              inherit server;
-              extraTransforms = [ toOpencodeShape ];
-              exclude = [
-                "args"
-                "env"
-              ];
-            }
-        )
-        config.programs.mcp.servers
-    else { };
+    if cfg.enableMcpIntegration && config.programs.mcp.enable && config.programs.mcp.servers != { } then
+      mapAttrs (
+        _: server:
+        transformMcpServer {
+          inherit server;
+          extraTransforms = [ toOpencodeShape ];
+          exclude = [
+            "args"
+            "env"
+          ];
+        }
+      ) config.programs.mcp.servers
+    else
+      { };
 
   packageWithExtraPackages =
-    if cfg.package != null && cfg.extraPackages != [ ]
-    then
-      pkgs.symlinkJoin
-        {
-          inherit (cfg.package) meta;
-          name = "${getName cfg.package}-wrapped-${getVersion cfg.package}";
-          paths = [ cfg.package ];
-          preferLocalBuild = true;
-          nativeBuildInputs = [ pkgs.makeWrapper ];
-          postBuild = ''
-            wrapProgram $out/bin/${cfg.package.meta.mainProgram} \
-              --suffix PATH : ${makeBinPath cfg.extraPackages}
-          '';
-        }
-    else cfg.package;
+    if cfg.package != null && cfg.extraPackages != [ ] then
+      pkgs.symlinkJoin {
+        inherit (cfg.package) meta;
+        name = "${getName cfg.package}-wrapped-${getVersion cfg.package}";
+        paths = [ cfg.package ];
+        preferLocalBuild = true;
+        nativeBuildInputs = [ pkgs.makeWrapper ];
+        postBuild = ''
+          wrapProgram $out/bin/${cfg.package.meta.mainProgram} \
+            --suffix PATH : ${makeBinPath cfg.extraPackages}
+        '';
+      }
+    else
+      cfg.package;
 in
 {
   options.module.opencode2 = {
@@ -390,7 +394,11 @@ in
     };
 
     skills = mkOption {
-      type = either (attrsOf (oneOf [ lines path str ])) path;
+      type = either (attrsOf (oneOf [
+        lines
+        path
+        str
+      ])) path;
       default = { };
       description = ''
         Custom skills for `$XDG_CONFIG_HOME/opencode/skills/`.
@@ -450,139 +458,117 @@ in
       stylix = mkStylixTheme config.lib.stylix.colors;
     };
 
-    xdg.configFile =
-      {
-        "opencode/opencode.json" = mkIf (cfg.settings != { } || transformedMcpServers != { }) {
-          source =
-            let
-              mergedMcpServers = transformedMcpServers // (cfg.settings.mcp.servers or { });
-              mergedMcp =
-                (cfg.settings.mcp or { })
-                // optionalAttrs (mergedMcpServers != { }) {
-                  servers = mergedMcpServers;
-                };
-              mergedSettings =
-                cfg.settings
-                // optionalAttrs (mergedMcp != { }) {
-                  mcp = mergedMcp;
-                };
-            in
-            jsonFormat.generate "opencode.json" ({
+    xdg.configFile = {
+      "opencode/opencode.json" = mkIf (cfg.settings != { } || transformedMcpServers != { }) {
+        source =
+          let
+            mergedMcpServers = transformedMcpServers // (cfg.settings.mcp.servers or { });
+            mergedMcp =
+              (cfg.settings.mcp or { })
+              // optionalAttrs (mergedMcpServers != { }) {
+                servers = mergedMcpServers;
+              };
+            mergedSettings =
+              cfg.settings
+              // optionalAttrs (mergedMcp != { }) {
+                mcp = mergedMcp;
+              };
+          in
+          jsonFormat.generate "opencode.json" (
+            {
               "$schema" = "https://opencode.ai/config.json";
             }
-            // mergedSettings);
-        };
+            // mergedSettings
+          );
+      };
 
-        "opencode/cli.json" = mkIf (cfg.cli != { }) {
-          source = jsonFormat.generate "cli.json" cfg.cli;
-        };
+      "opencode/cli.json" = mkIf (cfg.cli != { }) {
+        source = jsonFormat.generate "cli.json" cfg.cli;
+      };
 
-        "opencode/AGENTS.md" =
-          if isPath cfg.context
-          then { source = cfg.context; }
+      "opencode/AGENTS.md" =
+        if isPath cfg.context then
+          { source = cfg.context; }
+        else
+          mkIf (cfg.context != "") {
+            text = cfg.context;
+          };
+
+      "opencode/commands" = mkIf (isPath cfg.commands) {
+        source = cfg.commands;
+        recursive = true;
+      };
+
+      "opencode/agents" = mkIf (isPath cfg.agents) {
+        source = cfg.agents;
+        recursive = true;
+      };
+
+      "opencode/tools" = mkIf (isPath cfg.tools) {
+        source = cfg.tools;
+        recursive = true;
+      };
+
+      "opencode/skills" = mkIf (isPathLike cfg.skills) {
+        source = cfg.skills;
+        recursive = true;
+      };
+
+      "opencode/themes" = mkIf (isPath cfg.themes) {
+        source = cfg.themes;
+        recursive = true;
+      };
+    }
+    // optionalAttrs (builtins.isAttrs cfg.commands) (
+      mapAttrs' (
+        name: content:
+        nameValuePair "opencode/commands/${name}.md" (
+          if isPath content then { source = content; } else { text = content; }
+        )
+      ) cfg.commands
+    )
+    // optionalAttrs (builtins.isAttrs cfg.agents) (
+      mapAttrs' (
+        name: content:
+        nameValuePair "opencode/agents/${name}.md" (
+          if isPath content then { source = content; } else { text = content; }
+        )
+      ) cfg.agents
+    )
+    // optionalAttrs (builtins.isAttrs cfg.tools) (
+      mapAttrs' (
+        name: content:
+        nameValuePair "opencode/tools/${name}.ts" (
+          if isPath content then { source = content; } else { text = content; }
+        )
+      ) cfg.tools
+    )
+    // mapAttrs' (
+      name: content:
+      if isPathLike content && pathIsDirectory content then
+        nameValuePair "opencode/skills/${name}" {
+          source = content;
+          recursive = true;
+        }
+      else
+        nameValuePair "opencode/skills/${name}/SKILL.md" (
+          if isPathLike content then { source = content; } else { text = content; }
+        )
+    ) (if builtins.isAttrs cfg.skills then cfg.skills else { })
+    // optionalAttrs (builtins.isAttrs cfg.themes) (
+      mapAttrs' (
+        name: content:
+        nameValuePair "opencode/themes/${name}.json" (
+          if isPath content then
+            {
+              source = content;
+            }
           else
-            mkIf (cfg.context != "") {
-              text = cfg.context;
-            };
-
-        "opencode/commands" = mkIf (isPath cfg.commands) {
-          source = cfg.commands;
-          recursive = true;
-        };
-
-        "opencode/agents" = mkIf (isPath cfg.agents) {
-          source = cfg.agents;
-          recursive = true;
-        };
-
-        "opencode/tools" = mkIf (isPath cfg.tools) {
-          source = cfg.tools;
-          recursive = true;
-        };
-
-        "opencode/skills" = mkIf (isPathLike cfg.skills) {
-          source = cfg.skills;
-          recursive = true;
-        };
-
-        "opencode/themes" = mkIf (isPath cfg.themes) {
-          source = cfg.themes;
-          recursive = true;
-        };
-      }
-      // optionalAttrs (builtins.isAttrs cfg.commands) (
-        mapAttrs'
-          (
-            name: content:
-              nameValuePair "opencode/commands/${name}.md" (
-                if isPath content
-                then { source = content; }
-                else { text = content; }
-              )
-          )
-          cfg.commands
-      )
-      // optionalAttrs (builtins.isAttrs cfg.agents) (
-        mapAttrs'
-          (
-            name: content:
-              nameValuePair "opencode/agents/${name}.md" (
-                if isPath content
-                then { source = content; }
-                else { text = content; }
-              )
-          )
-          cfg.agents
-      )
-      // optionalAttrs (builtins.isAttrs cfg.tools) (
-        mapAttrs'
-          (
-            name: content:
-              nameValuePair "opencode/tools/${name}.ts" (
-                if isPath content
-                then { source = content; }
-                else { text = content; }
-              )
-          )
-          cfg.tools
-      )
-      // mapAttrs'
-        (
-          name: content:
-            if isPathLike content && pathIsDirectory content
-            then
-              nameValuePair "opencode/skills/${name}"
-                {
-                  source = content;
-                  recursive = true;
-                }
-            else
-              nameValuePair "opencode/skills/${name}/SKILL.md" (
-                if isPathLike content
-                then { source = content; }
-                else { text = content; }
-              )
+            {
+              source = jsonFormat.generate "opencode-${name}.json" content;
+            }
         )
-        (
-          if builtins.isAttrs cfg.skills
-          then cfg.skills
-          else { }
-        )
-      // optionalAttrs (builtins.isAttrs cfg.themes) (
-        mapAttrs'
-          (
-            name: content:
-              nameValuePair "opencode/themes/${name}.json" (
-                if isPath content
-                then {
-                  source = content;
-                }
-                else {
-                  source = jsonFormat.generate "opencode-${name}.json" content;
-                }
-              )
-          )
-          cfg.themes
-      );
+      ) cfg.themes
+    );
   };
 }

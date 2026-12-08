@@ -1,8 +1,9 @@
-{ config
-, lib
-, pkgs
-, inputs
-, ...
+{
+  config,
+  lib,
+  pkgs,
+  inputs,
+  ...
 }:
 let
   cfg = config.module.anyrun;
@@ -110,7 +111,8 @@ in
             )
           '';
         };
-      extraCss = with config.lib.stylix.colors; # css
+      extraCss =
+        with config.lib.stylix.colors; # css
 
         ''
           * {

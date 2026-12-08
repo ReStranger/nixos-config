@@ -1,21 +1,16 @@
-{ config
-, lib
-, pkgs
-, hostname
-, hyprlandEnable
-, ...
+{
+  config,
+  lib,
+  pkgs,
+  hostname,
+  hyprlandEnable,
+  ...
 }:
 let
   cfg = config.module.nwg-dock;
   inherit (lib) mkEnableOption mkIf;
-  nwg-dock-name =
-    if hyprlandEnable
-    then "nwg-dock-hyprland"
-    else "nwg-dock";
-  nwg-dock-options =
-    if hostname == "pc"
-    then "-nolauncher -mb 5 -x"
-    else "-nolauncher -mb 10 -d";
+  nwg-dock-name = if hyprlandEnable then "nwg-dock-hyprland" else "nwg-dock";
+  nwg-dock-options = if hostname == "pc" then "-nolauncher -mb 5 -x" else "-nolauncher -mb 10 -d";
 in
 {
   options.module.nwg-dock = {
@@ -24,18 +19,16 @@ in
 
   config = mkIf cfg.enable {
     home.packages =
-      if hyprlandEnable
-      then [
-        pkgs.nwg-dock-hyprland
-      ]
-      else [
-        pkgs.nwg-dock
-      ];
-    home.file.".config/${
-      if hyprlandEnable
-      then "nwg-dock-hyprland"
-      else "nwg-dock"
-    }/style.css".text = with config.lib.stylix.colors; # css
+      if hyprlandEnable then
+        [
+          pkgs.nwg-dock-hyprland
+        ]
+      else
+        [
+          pkgs.nwg-dock
+        ];
+    home.file.".config/${if hyprlandEnable then "nwg-dock-hyprland" else "nwg-dock"}/style.css".text =
+      with config.lib.stylix.colors; # css
 
       ''
         window {

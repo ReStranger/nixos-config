@@ -2,10 +2,11 @@
   description = "ReStranger's nix system configuration";
 
   outputs =
-    { self
-    , flake-parts
-    , ...
-    } @ inputs:
+    {
+      self,
+      flake-parts,
+      ...
+    }@inputs:
     let
       hosts = import ./hosts.nix;
       libx = import ./lib { inherit self inputs; };

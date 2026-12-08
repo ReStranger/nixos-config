@@ -27,7 +27,7 @@
 
       programs = {
         deadnix.enable = true;
-        nixpkgs-fmt.enable = true;
+        nixfmt.enable = true;
         statix.enable = true;
         terraform.enable = true;
         shellcheck = {

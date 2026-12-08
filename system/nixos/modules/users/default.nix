@@ -1,15 +1,15 @@
-{ self
-, pkgs
-, lib
-, config
-, username
-, hostname
-, ...
+{
+  self,
+  pkgs,
+  lib,
+  config,
+  username,
+  hostname,
+  ...
 }:
 let
   cfg = config.module.users;
-  inherit
-    (lib)
+  inherit (lib)
     mkEnableOption
     mkIf
     genAttrs
@@ -52,8 +52,7 @@ in
               hashedPasswordFile = config.sops.secrets."user_password/${u}".path;
             };
           in
-          if u == "${username}"
-          then
+          if u == "${username}" then
             common
             // {
               uid = 1000;
@@ -70,7 +69,8 @@ in
                 "dialout"
               ];
             }
-          else common
+          else
+            common
         );
       };
     };

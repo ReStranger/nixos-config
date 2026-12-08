@@ -1,24 +1,37 @@
-{ config
-, lib
-, pkgs
-, theme
-, ...
+{
+  config,
+  lib,
+  pkgs,
+  theme,
+  ...
 }:
 let
   cfg = config.module.qt;
-  inherit (lib) mkEnableOption mkIf mkForce optionalAttrs isBool concatStrings mapAttrsToList partition isString optional flatten isAttrs last concatStringsSep toHexString range;
+  inherit (lib)
+    mkEnableOption
+    mkIf
+    mkForce
+    optionalAttrs
+    isBool
+    concatStrings
+    mapAttrsToList
+    partition
+    isString
+    optional
+    flatten
+    isAttrs
+    last
+    concatStringsSep
+    toHexString
+    range
+    ;
 
   stylixEnabled = config.stylix.base16Scheme != null;
 
-  formatValue = value:
-    if isBool value
-    then
-      if value
-      then "true"
-      else "false"
-    else toString value;
+  formatValue = value: if isBool value then if value then "true" else "false" else toString value;
 
-  formatSection = path: data:
+  formatSection =
+    path: data:
     let
       header = concatStrings (map (p: "[${p}]") path);
       formatChild = name: formatLines (path ++ [ name ]);
@@ -27,18 +40,15 @@ let
       directChildren = partitioned.right;
       indirectChildren = partitioned.wrong;
     in
-    optional (directChildren != [ ]) header
-    ++ directChildren
-    ++ flatten indirectChildren;
+    optional (directChildren != [ ]) header ++ directChildren ++ flatten indirectChildren;
 
-  formatLines = path: data:
-    if isAttrs data
-    then formatSection path data
-    else "${last path}=${formatValue data}";
+  formatLines =
+    path: data: if isAttrs data then formatSection path data else "${last path}=${formatValue data}";
 
   formatConfig = data: concatStringsSep "\n" (formatLines [ ] data);
 
-  mkColorTriple = colors: name:
+  mkColorTriple =
+    colors: name:
     concatStringsSep "," (
       map (color: colors."${name}-rgb-${color}") [
         "r"
@@ -72,7 +82,8 @@ let
         IntensityEffect = 0;
       };
 
-      mkColorMapping = num:
+      mkColorMapping =
+        num:
         let
           hex = "base0${toHexString num}";
         in
@@ -167,9 +178,8 @@ let
     {
       catppuccin-mocha = "Tela-circle-dracula-dark";
       touka = "Papirus-Dark";
-    }.${
-    theme
-    } or "MoreWaita";
+    }
+    .${theme} or "MoreWaita";
 
   qt6ColorSchemePath = "${config.xdg.configHome}/qt6ct/colors/stylix.colors";
 
@@ -185,16 +195,14 @@ let
     };
   };
 
-  qt6Settings =
-    qtSettings
-    // {
-      Appearance =
-        qtSettings.Appearance
-        // optionalAttrs stylixEnabled {
-          custom_palette = true;
-          color_scheme_path = qt6ColorSchemePath;
-        };
-    };
+  qt6Settings = qtSettings // {
+    Appearance =
+      qtSettings.Appearance
+      // optionalAttrs stylixEnabled {
+        custom_palette = true;
+        color_scheme_path = qt6ColorSchemePath;
+      };
+  };
 in
 {
   options.module.qt.enable = mkEnableOption "Enable qt module";

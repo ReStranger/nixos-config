@@ -1,8 +1,9 @@
-{ config
-, lib
-, pkgs
-, inputs
-, ...
+{
+  config,
+  lib,
+  pkgs,
+  inputs,
+  ...
 }:
 let
   cfg = config.module.tmux;
@@ -104,22 +105,24 @@ in
         zsh.initContent = tmuxCommand;
       };
 
-    xdg.configFile."tmux/tmux-nerd-font-window-name.yml".source = (pkgs.formats.yaml { }).generate "tmux-nerd-font-window-name.yml" {
-      config = {
-        fallback-icon = "?";
-        multi-pane-icon = "";
-        show-name = true;
-        always-show-fallback-name = false;
-        icon-position = "left";
-      };
+    xdg.configFile."tmux/tmux-nerd-font-window-name.yml".source =
+      (pkgs.formats.yaml { }).generate "tmux-nerd-font-window-name.yml"
+        {
+          config = {
+            fallback-icon = "?";
+            multi-pane-icon = "";
+            show-name = true;
+            always-show-fallback-name = false;
+            icon-position = "left";
+          };
 
-      icons = {
-        nh = "󱄅";
-        nix = "󱄅";
-        nom = "󱄅";
-        opencode = "󰚩";
-        pi = "󰏿";
-      };
-    };
+          icons = {
+            nh = "󱄅";
+            nix = "󱄅";
+            nom = "󱄅";
+            opencode = "󰚩";
+            pi = "󰏿";
+          };
+        };
   };
 }

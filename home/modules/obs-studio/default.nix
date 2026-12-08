@@ -1,8 +1,9 @@
-{ config
-, lib
-, pkgs
-, isLinux
-, ...
+{
+  config,
+  lib,
+  pkgs,
+  isLinux,
+  ...
 }:
 let
   cfg = config.module.obs-studio;
@@ -16,7 +17,8 @@ in
   config = mkIf cfg.enable {
     programs.obs-studio = {
       enable = true;
-      plugins = with pkgs.obs-studio-plugins;
+      plugins =
+        with pkgs.obs-studio-plugins;
         optionals isLinux [
           obs-pipewire-audio-capture
         ];

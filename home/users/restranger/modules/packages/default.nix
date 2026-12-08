@@ -1,11 +1,12 @@
-{ config
-, lib
-, pkgs
-, inputs
-, isLinux
-, isWorkstation
-, hyprlandEnable
-, ...
+{
+  config,
+  lib,
+  pkgs,
+  inputs,
+  isLinux,
+  isWorkstation,
+  hyprlandEnable,
+  ...
 }:
 let
   cfg = config.module.user.packages;
@@ -28,7 +29,8 @@ in
       zoxide.enable = true;
     };
 
-    home.packages = with pkgs;
+    home.packages =
+      with pkgs;
       [
         ## system tools ##
         unzip

@@ -1,11 +1,11 @@
-{ config
-, lib
-, ...
+{
+  config,
+  lib,
+  ...
 }:
 let
   cfg = config.module.services.disableWantedBy;
-  inherit
-    (lib)
+  inherit (lib)
     mkEnableOption
     mkIf
     mkOption
@@ -30,11 +30,9 @@ in
 
   config = mkIf cfg.enable {
     systemd.services = mkMerge (
-      map
-        (name: {
-          ${name}.wantedBy = mkForce [ ];
-        })
-        cfg.services
+      map (name: {
+        ${name}.wantedBy = mkForce [ ];
+      }) cfg.services
     );
   };
 }

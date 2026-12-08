@@ -1,17 +1,18 @@
-{ lib
-, stdenv
-, fetchurl
-, fetchFromGitHub
-, nodejs_24
-, python3
-, makeWrapper
-, copyDesktopItems
-, makeDesktopItem
-, platform ? (if stdenv.hostPlatform.isDarwin then "osx" else "linux")
-, arch ? (if stdenv.hostPlatform.isAarch64 then "arm64" else "x64")
-, release ? (builtins.fromJSON (builtins.readFile ./releases.json))."${platform}-${arch}"
-    or (throw "discord-phoenix: unsupported platform/arch pair ${platform}/${arch}")
-,
+{
+  lib,
+  stdenv,
+  fetchurl,
+  fetchFromGitHub,
+  nodejs_24,
+  python3,
+  makeWrapper,
+  copyDesktopItems,
+  makeDesktopItem,
+  platform ? (if stdenv.hostPlatform.isDarwin then "osx" else "linux"),
+  arch ? (if stdenv.hostPlatform.isAarch64 then "arm64" else "x64"),
+  release ?
+    (builtins.fromJSON (builtins.readFile ./releases.json))."${platform}-${arch}"
+      or (throw "discord-phoenix: unsupported platform/arch pair ${platform}/${arch}"),
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "discord-phoenix-unwrapped";
