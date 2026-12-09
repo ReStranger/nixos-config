@@ -14,7 +14,7 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "bun-canary";
-  version = "1.4.6-canary.1+ff812d420";
+  version = "1.4.6-canary.1+b05d24ecf";
 
   src =
     finalAttrs.passthru.sources.${stdenvNoCC.hostPlatform.system}
@@ -67,18 +67,20 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   versionCheckProgram = "${placeholder "out"}/bin/bun";
   versionCheckProgramArg = "--revision";
 
-  passthru.sources = {
-    "aarch64-darwin" = fetchurl {
-      url = "https://github.com/oven-sh/bun/releases/download/canary/bun-darwin-aarch64.zip";
-      hash = "sha256-9iS0a+6WUa9crnh8YTg8QEccv0ETAVSwirNmVO05hYY=";
-    };
-    "aarch64-linux" = fetchurl {
-      url = "https://github.com/oven-sh/bun/releases/download/canary/bun-linux-aarch64.zip";
-      hash = "sha256-7JhoBmWbyxEBstq6AlVW0NfOcf2cJpZbM9TE/JrdS14=";
-    };
-    "x86_64-linux" = fetchurl {
-      url = "https://github.com/oven-sh/bun/releases/download/canary/bun-linux-x64.zip";
-      hash = "sha256-2XniFoWyXbt+ebnWvtUARePP/oXz3iNHhZOxmT2lrmY=";
+  passthru = {
+    sources = {
+      "aarch64-darwin" = fetchurl {
+        url = "https://github.com/oven-sh/bun/releases/download/canary/bun-darwin-aarch64.zip";
+        hash = "sha256-DLe9POVkNzCXzVAe7/6GSAu7wdbZoFgyDY5nv1g1afU=";
+      };
+      "aarch64-linux" = fetchurl {
+        url = "https://github.com/oven-sh/bun/releases/download/canary/bun-linux-aarch64.zip";
+        hash = "sha256-YAeKcfH8MnBHT7JEFua0XpvU+KaNcHd9MekDQu3SbH0=";
+      };
+      "x86_64-linux" = fetchurl {
+        url = "https://github.com/oven-sh/bun/releases/download/canary/bun-linux-x64.zip";
+        hash = "sha256-IW3bxvUrzk27+uJTW/CUg/6RiSBVSBKiFFciDxc9/qE=";
+      };
     };
   };
 
