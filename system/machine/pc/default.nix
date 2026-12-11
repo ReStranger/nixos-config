@@ -74,4 +74,18 @@
       zsh.enable = true;
     };
   };
+
+  systemd.tmpfiles.rules = [
+    "d /var/lib/llama-models 0755 restranger users -"
+  ];
+
+  systemd.services.llama-cpp.serviceConfig = {
+    ReadOnlyPaths = [ "/var/lib/llama-models" ];
+    Environment = [
+      "GGML_VK_VISIBLE_DEVICES=0"
+      "RADV_PERFTEST=nogttspill"
+      "GGML_VK_MAX_NODES_PER_SUBMIT=16"
+      "GGML_VK_FIRST_SUBMIT_NODES=2"
+    ];
+  };
 }
