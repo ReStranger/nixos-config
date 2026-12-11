@@ -15,6 +15,7 @@ pkgs2push=(
   open-design
   qt6ct
   proton-cachyos-slr-bin
+  pi-coding-agent
 )
 
 pattern=$(IFS=\|; echo "${pkgs2push[*]}")
