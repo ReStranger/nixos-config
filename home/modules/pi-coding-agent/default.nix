@@ -66,6 +66,7 @@ in
           autoResize = true;
           blockImages = false;
         };
+        radiusIntroShown = true;
         showCacheMissNotices = true;
         enableInstallTelemetry = false;
         fullscreenExitOutput = "transcript";
