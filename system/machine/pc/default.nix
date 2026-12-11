@@ -9,6 +9,7 @@
     security = {
       enable = true;
       enableBootOptions = true;
+      strictIommu = false;
     };
     sops.enable = true;
     sound.enable = true;
