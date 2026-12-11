@@ -104,22 +104,8 @@ in
           "npm:pi-context-view"
           "npm:pi-cached-compaction"
           "git:github.com/ReStranger/pi-clear-cmd"
-          "git:github.com/ReStranger/pi-cc-header"
           "git:github.com/ReStranger/pi-coauthor"
         ];
-        ccHeader = {
-          readOnlyConfig = true;
-          color = "pi";
-          ver = 1;
-          grad = false;
-          lines = false;
-          pkg = true;
-          speed = 50;
-          slogan = "Code something that makes you proud";
-          sloganOn = true;
-          sloganColor = true;
-          disabled = false;
-        };
         tokenSpeed = {
           display = "stats";
           icon = "";
