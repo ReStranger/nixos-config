@@ -64,7 +64,7 @@ in
         prettierd
         cmake-format
         black
-        nixpkgs-fmt
+        nixfmt
 
         # Debuggers
         llvmPackages_latest.lldb
