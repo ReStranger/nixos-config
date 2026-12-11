@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  hostname,
   ...
 }:
 let
@@ -9,6 +10,7 @@ let
   inherit (lib)
     mkEnableOption
     mkIf
+    optionals
     getExe
     getVersion
     ;
@@ -52,7 +54,8 @@ in
         enabledModels = [
           "antigravity/gemini-4-hydrogen:low"
           "opencode-free/deepseek-v4.1-flash-free:low"
-        ];
+        ]
+        ++ optionals (hostname == "pc") [ "llama.cpp/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-abliterated" ];
         terminal = {
           clearOnShrink = true;
           hyperlinks = "auto";
