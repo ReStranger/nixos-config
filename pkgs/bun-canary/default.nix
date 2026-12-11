@@ -10,6 +10,7 @@
   darwin,
   rcodesign,
   versionCheckHook,
+  python3,
 }:
 
 stdenvNoCC.mkDerivation (finalAttrs: {
@@ -82,6 +83,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
         hash = "sha256-IW3bxvUrzk27+uJTW/CUg/6RiSBVSBKiFFciDxc9/qE=";
       };
     };
+
+    updateScript = [
+      "${lib.getExe python3}"
+      "${./update.py}"
+    ];
   };
 
   meta = {
