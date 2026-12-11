@@ -29,6 +29,8 @@ in
         "split_lock_detect=off"
         "pci=pcie_bus_perf"
         "threadirqs"
+        "iommu=pt"
+        "ttm.pages_limit=5242880"
       ]
       (mkAfter [
         "page_poison=0"
