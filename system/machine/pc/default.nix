@@ -33,7 +33,7 @@
       kmscon.enable = true;
       llama-cpp = {
         enable = true;
-        package = pkgs.llama-cpp-vulkan;
+        package = pkgs.llama-cpp-rx580;
         extraSettings = {
           models-preset = "/mnt/sda1/llama/llama-models.ini";
           models-dir = "/mnt/sda1/llama/models/";
