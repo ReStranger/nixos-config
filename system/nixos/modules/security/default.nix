@@ -8,15 +8,22 @@ let
   inherit (lib)
     mkEnableOption
     mkIf
+    mkOption
     optionalAttrs
     optionals
     ;
+  inherit (lib.types) bool;
 in
 {
   options = {
     module.security = {
       enable = mkEnableOption "Enables security";
       enableBootOptions = mkEnableOption "Enables boot options";
+      strictIommu = mkOption {
+        type = bool;
+        default = true;
+        description = "Enable strict IOMMU translation (disables DMA passthrough)";
+      };
       disableIPV6 = mkEnableOption "Disable ipv6";
     };
   };
@@ -41,9 +48,6 @@ in
       kernelParams = [
         # Security settings
         "init_on_alloc=1"
-        "iommu=force"
-        "iommu.passthrough=0"
-        "iommu.strict=1"
         "page_alloc.shuffle=1"
         "page_poison=1"
         "randomize_kstack_offset=1"
@@ -52,6 +56,11 @@ in
         "tsx_async_abort=off"
         "vsyscall=none"
         "debugfs=off"
+      ]
+      ++ optionals cfg.strictIommu [
+        "iommu=force"
+        "iommu.passthrough=0"
+        "iommu.strict=1"
       ]
       ++ optionals cfg.disableIPV6 [
         # Disable ipv6
