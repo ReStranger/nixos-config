@@ -59,7 +59,6 @@ _: {
       hyprland.enable = true;
       nix-helper.enable = true;
       nix-ld.enable = true;
-      steam.enable = true;
       systemPackages.enable = true;
       throne.enable = true;
       xdg-terminal-exec.enable = true;
