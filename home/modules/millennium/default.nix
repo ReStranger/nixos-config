@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  osConfig,
   ...
 }:
 let
@@ -13,7 +14,7 @@ in
     enable = mkEnableOption "Enable millennium module";
   };
 
-  config = mkIf cfg.enable {
+  config = mkIf (cfg.enable && (osConfig.module.programs.steam.enable or false)) {
     programs.steam.plugins = with pkgs.millenniumPlugins; [
       non-steam-playtimes
       protondb
