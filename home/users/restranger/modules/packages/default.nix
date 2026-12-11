@@ -82,13 +82,6 @@ in
         xournalpp
         audacity
         obsidian
-        (prismlauncher.override {
-          additionalPrograms = [
-            glfw3-minecraft
-            ffmpeg
-          ];
-        })
-        lunar-client
       ]
       ++ optionals (isLinux && isWorkstation) [
         inputs.ayugram-desktop.packages.${pkgs.stdenv.hostPlatform.system}.default
