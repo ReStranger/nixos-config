@@ -96,8 +96,6 @@ in
             layout = "dwindle";
           };
 
-          cursor.no_hardware_cursors = true;
-
           decoration = {
             shadow = {
               color = mkForce "rgba(12121499)";
