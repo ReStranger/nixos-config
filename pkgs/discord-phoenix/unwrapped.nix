@@ -21,8 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "Vendicated";
     repo = "DiscordPhoenixPatcher";
-    rev = "59f0e8428f8c8bd7fa6077abc4e9abd19b0e3f53";
-    hash = "sha256-9v4pgxkCI/lNxeCyZDPoxkPYJ+EL9lU4ULfQOOFWI4Q=";
+    rev = "7c23b6f9089541c945c53e6f17e3625af518eba9";
+    hash = "sha256-IlxO/v4RGfov7Cc2/zUsQ+Yb9w9avz3hDEWGo4sZDtA=";
   };
 
   nativeBuildInputs = [
