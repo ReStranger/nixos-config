@@ -3,7 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchPnpmDeps,
-  nodejs_22,
+  nodejs_24,
   pnpm_10,
   pnpmConfigHook,
   makeWrapper,
@@ -48,7 +48,7 @@ stdenv.mkDerivation (
   in
   {
     pname = "open-design";
-    version = "0.24.1";
+    version = "0.27.3";
 
     strictDeps = true;
     __structuredAttrs = true;
@@ -57,7 +57,7 @@ stdenv.mkDerivation (
       owner = "nexu-io";
       repo = "open-design";
       rev = "open-design-v${finalAttrs.version}";
-      hash = "sha256-CJpr0JIww5XGgPqTDwaQlPBCB0Kz5GtOCOyKMfT9zyA=";
+      hash = "sha256-3NM6bD2TbSM+dd+aKpPkN+EbaReyO7G4MMgHkfYtAwo=";
     };
 
     pnpmDeps = fetchPnpmDeps {
@@ -65,13 +65,13 @@ stdenv.mkDerivation (
       pnpm = pnpm_10;
       fetcherVersion = 4;
       pnpmWorkspaces = map (ws: "./${ws}") workspaceDirs;
-      hash = "sha256-s5ZUgT3xWYNUa3kKwgBNiLMowc20AyxsUe5zjqJGQLo=";
+      hash = "sha256-EBcdL+vWV1cfRX6cyytqzXvsYuEIcCUex8F1TVNX/NA=";
     };
 
     pnpmWorkspaces = map (ws: "./${ws}") workspaceDirs;
 
     nativeBuildInputs = [
-      nodejs_22
+      nodejs_24
       pnpm_10
       pnpmConfigHook
       makeWrapper
@@ -87,16 +87,16 @@ stdenv.mkDerivation (
     buildPhase = ''
       runHook preBuild
 
-      export npm_config_nodedir=${nodejs_22}
+      export npm_config_nodedir=${nodejs_24}
       export npm_config_build_from_source=true
-      export PATH="${nodejs_22}/lib/node_modules/npm/bin/node-gyp-bin:$PATH"
+      export PATH="${nodejs_24}/lib/node_modules/npm/bin/node-gyp-bin:$PATH"
 
       # fetchPnpmDeps installs with --ignore-scripts, so the addon needs a build.
       bsq_dir=$(find node_modules/.pnpm -mindepth 2 -maxdepth 4 -type d \
         -path '*/better-sqlite3@*/node_modules/better-sqlite3' -print -quit)
       if [ ! -f "$bsq_dir/build/Release/better_sqlite3.node" ]; then
         echo "Building better-sqlite3 at $bsq_dir"
-        ( cd "$bsq_dir" && node-gyp rebuild --release --build-from-source )
+        ( cd "$bsq_dir" && node-gyp rebuild --release --build-from-source -j "$NIX_BUILD_CORES" )
       fi
       test -f "$bsq_dir/build/Release/better_sqlite3.node"
 
@@ -124,17 +124,26 @@ stdenv.mkDerivation (
       pnpm install ${runtimeWorkspaceFilter} --prod --offline --ignore-scripts \
         --config.confirmModulesPurge=false
 
-      # --prod relinks from the store with --ignore-scripts, dropping the addon.
-      export npm_config_nodedir=${nodejs_22}
+      # --prod relinks from the store with --ignore-scripts, dropping the addons.
+      export npm_config_nodedir=${nodejs_24}
       export npm_config_build_from_source=true
-      export PATH="${nodejs_22}/lib/node_modules/npm/bin/node-gyp-bin:$PATH"
+      export PATH="${nodejs_24}/lib/node_modules/npm/bin/node-gyp-bin:$PATH"
       bsq_dir=$(find node_modules/.pnpm -mindepth 2 -maxdepth 4 -type d \
         -path '*/better-sqlite3@*/node_modules/better-sqlite3' -print -quit)
       if [ ! -f "$bsq_dir/build/Release/better_sqlite3.node" ]; then
         echo "Rebuilding better-sqlite3 at $bsq_dir"
-        ( cd "$bsq_dir" && node-gyp rebuild --release --build-from-source )
+        ( cd "$bsq_dir" && node-gyp rebuild --release --build-from-source -j "$NIX_BUILD_CORES" )
       fi
       test -f "$bsq_dir/build/Release/better_sqlite3.node"
+
+      npty_dir=$(find node_modules/.pnpm -mindepth 2 -maxdepth 4 -type d \
+        -path '*/node-pty@*/node_modules/node-pty' -print -quit)
+      if [ -n "$npty_dir" ] && [ ! -f "$npty_dir/build/Release/pty.node" ]; then
+        echo "Rebuilding node-pty at $npty_dir"
+        rm -rf "$npty_dir/prebuilds"
+        ( cd "$npty_dir" && node-gyp rebuild --release --build-from-source -j "$NIX_BUILD_CORES" )
+      fi
+      test -f "$npty_dir/build/Release/pty.node"
 
       cp -r . $out/lib/open-design/
 
@@ -202,13 +211,22 @@ stdenv.mkDerivation (
           exit 1
         fi
       done
-      makeWrapper ${lib.getExe nodejs_22} $out/bin/od \
+      makeWrapper ${lib.getExe nodejs_24} $out/bin/od \
         --add-flags $out/lib/open-design/apps/daemon/dist/cli.js \
         --set NODE_ENV production \
         --run 'if [ -z "$OD_DATA_DIR" ]; then export OD_DATA_DIR="$HOME/.od"; fi'
       ln -s $out/bin/od $out/bin/open-design
 
       runHook postInstall
+    '';
+
+    postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+      while IFS= read -r -d "" elf; do
+        if patchelf --print-needed "$elf" 2>/dev/null | grep -q '^libstdc++\.so\.6$'; then
+          rpath=$(patchelf --print-rpath "$elf")
+          patchelf --set-rpath "${lib.getLib stdenv.cc.cc}/lib''${rpath:+:$rpath}" "$elf"
+        fi
+      done < <(find "$out/lib/open-design/node_modules" -type f \( -name '*.node' -o -name '*.so' -o -name '*.so.*' \) -print0)
     '';
 
     passthru.updateScript = nix-update-script {
