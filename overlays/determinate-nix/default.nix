@@ -9,7 +9,7 @@ in
   nurl = withNix prev.nurl { };
   nix-init = withNix prev.nix-init { inherit (final) nurl; };
   nixpkgs-review = withNix prev.nixpkgs-review { };
-  nix-update = withNix (inputs.master.legacyPackages.${system}.nix-update or prev.nix-update) {
+  nix-update = withNix prev.nix-update {
     inherit (final) nixpkgs-review;
   };
   nix-direnv = withNix prev.nix-direnv { };
