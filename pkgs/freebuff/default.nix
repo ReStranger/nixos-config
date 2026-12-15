@@ -4,20 +4,20 @@
   fetchzip,
   nodejs,
   nix-update,
-  writeShellApplication,
+  writeShellScript,
 }:
 buildNpmPackage (finalAttrs: {
   pname = "freebuff";
-  version = "0.2.27";
+  version = "0.2.39";
 
   src = fetchzip {
     url = "https://registry.npmjs.org/freebuff/-/freebuff-${finalAttrs.version}.tgz";
-    hash = "sha256-lg4dTYVM3+50fzqiWrWLhmHGXXLHhIPy0jHaH4vZ7Ls=";
+    hash = "sha256-kB0h4DneveeBJQAkUY4zSZBt6PYjSfNcJx9Xb7iegEw=";
   };
 
   strictDeps = true;
 
-  npmDepsHash = "sha256-tBC+dz/JNNpe/oJ76/e545+ysv4lHqb0CUQL+lZZ81g=";
+  npmDepsHash = "sha256-C851vlxEeX/wguwhurcNkvaMDocoH9j3PFMpjjE+vcE=";
 
   postPatch = ''
     cp ${./package-lock.json} package-lock.json
