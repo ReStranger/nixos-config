@@ -31,25 +31,25 @@ buildNpmPackage (finalAttrs: {
   # tarball. The tarball already contains the generated files, so skip it.
   npmPackFlags = [ "--ignore-scripts" ];
 
-  passthru.updateScript = writeShellApplication {
-    name = "update-freebuff";
-    runtimeInputs = [
-      nodejs
-      nix-update
-    ];
-    text = ''
-      version=$(npm view freebuff version)
-      echo "freebuff: $version"
+  passthru.updateScript = writeShellScript "update-freebuff" ''
+    export PATH="${
+      lib.makeBinPath [
+        nodejs
+        nix-update
+      ]
+    }:$PATH"
 
-      (
-        cd pkgs/freebuff
-        npm install --package-lock-only "freebuff@$version" --ignore-scripts
-        rm -f package.json
-      )
+    version=$(npm view freebuff version)
+    echo "freebuff: $version"
 
-      nix-update --flake freebuff --version "$version"
-    '';
-  };
+    (
+      cd pkgs/freebuff
+      npm install --package-lock-only "freebuff@$version" --ignore-scripts
+      rm -f package.json
+    )
+
+    nix-update --flake freebuff --version "$version"
+  '';
 
   meta = {
     description = "The world's strongest free coding agent";
