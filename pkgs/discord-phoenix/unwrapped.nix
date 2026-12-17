@@ -2,12 +2,14 @@
   lib,
   stdenv,
   fetchurl,
-  fetchFromGitHub,
   nodejs_24,
   python3,
+  nix-update,
+  writeShellScript,
   makeWrapper,
   copyDesktopItems,
   makeDesktopItem,
+  patcher,
   platform ? (if stdenv.hostPlatform.isDarwin then "osx" else "linux"),
   arch ? (if stdenv.hostPlatform.isAarch64 then "arm64" else "x64"),
   release ?
@@ -18,12 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "discord-phoenix-unwrapped";
   inherit (release) version;
 
-  src = fetchFromGitHub {
-    owner = "Vendicated";
-    repo = "DiscordPhoenixPatcher";
-    rev = "7c23b6f9089541c945c53e6f17e3625af518eba9";
-    hash = "sha256-IlxO/v4RGfov7Cc2/zUsQ+Yb9w9avz3hDEWGo4sZDtA=";
-  };
+  src = patcher;
 
   nativeBuildInputs = [
     nodejs_24
@@ -94,7 +91,8 @@ stdenv.mkDerivation (finalAttrs: {
   });
 
   # `nix-update -u --flake discord-phoenix` refreshes ./releases.json from
-  # Discord's manifest; the same data can be inspected by hand with
+  # Discord's manifest and bumps ./patcher.nix via updateScript; the manifest
+  # can be inspected by hand with
   #   curl 'https://updates.discord.com/distributions/phoenix/manifests/latest?platform=linux&arch=x64&channel=development'
   passthru = {
     distro = fetchurl {
@@ -102,12 +100,18 @@ stdenv.mkDerivation (finalAttrs: {
       inherit (release) hash;
     };
     inherit (release) hash;
-    inherit platform arch;
-    patcher = finalAttrs.src;
-    updateScript = [
-      "${lib.getExe python3}"
-      "${./update.py}"
-    ];
+    inherit platform arch patcher;
+    updateScript = writeShellScript "update-discord-phoenix" ''
+      export PATH="${
+        lib.makeBinPath [
+          nix-update
+          python3
+        ]
+      }:$PATH"
+
+      python3 ${./update.py}
+      nix-update --flake discord-phoenix.patcher --version=branch
+    '';
   };
 
   meta = {
