@@ -4,7 +4,8 @@
   callPackage,
 }:
 let
-  unwrapped = callPackage ./unwrapped.nix { };
+  patcher = callPackage ./patcher.nix { };
+  unwrapped = callPackage ./unwrapped.nix { inherit patcher; };
 in
 if !stdenv.hostPlatform.isLinux then
   unwrapped

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Refresh releases.json from Discord's Phoenix desktop manifest.
 
-Runs as `passthru.updateScript`, so `nix-update -u --flake discord-phoenix`
-(or `... discord-phoenix.unwrapped`) picks up new versions. Can also be run
-by hand from the repository root:
+Runs as part of `passthru.updateScript`, so `nix-update -u --flake
+discord-phoenix` (or `... discord-phoenix.unwrapped`) picks up new versions.
+The patcher pin in ./patcher.nix is handled by nix-update itself. Can also be
+run by hand from the repository root:
 
     python3 pkgs/discord-phoenix/update.py [releases.json]
 """
