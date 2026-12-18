@@ -54,6 +54,9 @@ in
         enabledModels = [
           "antigravity/gemini-4-hydrogen:low"
           "opencode-free/deepseek-v4.1-flash-free:low"
+          "openai_proxy/gpt-6.2-sol"
+          "openai_proxy/gpt-6.1-sol"
+          "openai_proxy2/gpt-6.1-sol"
         ]
         ++ optionals (hostname == "pc") [ "llama.cpp/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-abliterated" ];
         terminal = {
