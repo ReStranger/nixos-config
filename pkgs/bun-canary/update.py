@@ -6,7 +6,9 @@ import zipfile
 from base64 import b64encode
 from pathlib import Path
 
-NIX = Path(__file__).parent / "default.nix"
+NIX = Path("pkgs/bun-canary/default.nix")
+if not NIX.is_file():
+    NIX = Path(__file__).resolve().parent / "default.nix"
 DIST = "https://github.com/oven-sh/bun/releases/download/canary"
 ASSETS = {
     "aarch64-darwin": "bun-darwin-aarch64.zip",
