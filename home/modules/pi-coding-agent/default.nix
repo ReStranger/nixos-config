@@ -79,13 +79,6 @@ in
         collapseChangelog = true;
         cacheWarming = "streaming";
 
-        defaultTools = [
-          "+codemode"
-          "+tool_search"
-        ];
-        "codemode.mode" = "on";
-        "codemode.inlineBudget" = 6000;
-
         compaction = {
           enabled = true;
           reserveTokens = 16384;
