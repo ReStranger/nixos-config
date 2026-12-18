@@ -69,8 +69,22 @@ buildNpmPackage (finalAttrs: {
 
     npm run build:offline
 
+    mkdir -p "$TMPDIR/bun-cfg"
+    cat > "$TMPDIR/bun-cfg/tsconfig.json" <<'EOF'
+    {
+      "compilerOptions": {
+        "resolveJsonModule": true,
+        "allowImportingTsExtensions": true,
+        "module": "NodeNext",
+        "moduleResolution": "NodeNext"
+      },
+      "files": []
+    }
+    EOF
+
     pushd packages/coding-agent
     bun build --compile --aot --aot-allow-code-from-disk --no-compile-autoload-bunfig --no-compile-autoload-dotenv \
+      --tsconfig-override "$TMPDIR/bun-cfg/tsconfig.json" \
       ./src/bun/cli.ts ./src/utils/image-resize-worker.ts ./src/extensions/codemode/worker.ts \
       --outfile $TMPDIR/pi
     popd
