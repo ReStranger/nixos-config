@@ -10,5 +10,7 @@ let
 in
 overlays
 // {
-  default = composeManyExtensions (builtins.attrValues overlays);
+  default = composeManyExtensions (
+    [ overlays.nixpkgs ] ++ builtins.attrValues (removeAttrs overlays [ "nixpkgs" ])
+  );
 }
