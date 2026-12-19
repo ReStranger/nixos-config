@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 let
@@ -15,7 +16,10 @@ in
   config = mkIf cfg.enable {
     programs.nix-your-shell = {
       enable = true;
-      nix-output-monitor.enable = true;
+      nix-output-monitor = {
+        enable = true;
+        package = pkgs.rom2nom;
+      };
     };
   };
 }

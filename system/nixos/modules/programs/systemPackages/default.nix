@@ -23,7 +23,7 @@ in
       curl
       fd
       ripgrep
-      nix-output-monitor
+      rom
 
       # Utils
       xhost
