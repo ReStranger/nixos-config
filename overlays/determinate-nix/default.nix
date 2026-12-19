@@ -9,10 +9,8 @@ in
   nurl = withNix prev.nurl { };
   nix-init = withNix prev.nix-init { inherit (final) nurl; };
   nixpkgs-review = withNix prev.nixpkgs-review { };
-  nix-update = withNix prev.nix-update {
-    inherit (final) nixpkgs-review;
-  };
+  nix-update = withNix prev.nix-update { inherit (final) nixpkgs-review; };
   nix-direnv = withNix prev.nix-direnv { };
-  nixos-anywhere = withNix prev.nixos-anywhere { };
+  nix-with-rom = withNix prev.nix-with-rom { };
   nixos-rebuild-ng = withNix prev.nixos-rebuild-ng { };
 }
