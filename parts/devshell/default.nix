@@ -167,6 +167,7 @@ _: {
             age
             ssh-to-age
             nix-update
+            rom
             cachix
             yazi
             git
