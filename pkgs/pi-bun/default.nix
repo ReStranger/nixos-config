@@ -13,7 +13,7 @@
   xclip,
   makeBinaryWrapper,
   stdenvNoCC,
-  bun-canary,
+  bun,
   installShellFiles,
 }:
 buildNpmPackage (finalAttrs: {
@@ -54,7 +54,7 @@ buildNpmPackage (finalAttrs: {
 
   nativeBuildInputs = [
     makeBinaryWrapper
-    bun-canary
+    bun
     installShellFiles
   ];
 
