@@ -2,6 +2,7 @@
   lib,
   pkgs,
   config,
+  username,
   ...
 }:
 let
@@ -17,7 +18,11 @@ in
   config = mkIf cfg.enable {
     programs.steam = {
       enable = true;
-      package = pkgs.steamWithMillennium;
+      package =
+        if config.home-manager.users.${username}.module.millennium.enable then
+          pkgs.steamWithMillennium
+        else
+          pkgs.steam;
       extraCompatPackages = with pkgs; [
         proton-ge-bin
         proton-cachyos-bin
