@@ -57,6 +57,8 @@ stdenv.mkDerivation (finalAttrs: {
 
       install -Dm644 ${./icon.png} \
         $out/share/icons/hicolor/256x256/apps/discord-phoenix.png
+      ln -s discord-phoenix.png \
+        $out/share/icons/hicolor/256x256/apps/com.discord.libdiscord.png
     ''}
     ${lib.optionalString stdenv.hostPlatform.isDarwin ''
       app=$(echo $out/Applications/*.app)
@@ -77,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   desktopItems = lib.optional stdenv.hostPlatform.isLinux (makeDesktopItem {
-    name = "discord-phoenix";
+    name = "com.discord.libdiscord";
     desktopName = "Discord Phoenix";
     genericName = "Instant Messenger";
     comment = "Discord client built on Rust + GPUI";
@@ -87,7 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
       "Network"
       "InstantMessaging"
     ];
-    startupWMClass = "discord";
+    startupWMClass = "com.discord.libdiscord";
   });
 
   # `nix-update -u --flake discord-phoenix` refreshes ./releases.json from
