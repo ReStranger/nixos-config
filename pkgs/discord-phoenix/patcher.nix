@@ -5,13 +5,13 @@
 }:
 stdenvNoCC.mkDerivation {
   pname = "discord-phoenix-patcher";
-  version = "0-unstable-2026-12-16";
+  version = "0-unstable-2026-12-22";
 
   src = fetchFromGitHub {
     owner = "Vendicated";
     repo = "DiscordPhoenixPatcher";
-    rev = "3f3e5e4f73781f2b603329fd8400b7642d146d67";
-    hash = "sha256-hFUa4Rx7weBwkB9EEvjMMbCZ70NGwOqJwAvcE9GWHn4=";
+    rev = "3dd5e3de52927803ab9c45e96e53b2ee399b73a5";
+    hash = "sha256-3Yz/w1DAhVlAITP2mvEMnNIlYtFn1HBqv4801y+bpsE=";
   };
 
   dontUnpack = true;
