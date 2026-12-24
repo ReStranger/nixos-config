@@ -55,7 +55,47 @@ in
               {
                 action = "allow";
                 field = "name";
+                pattern = "aquamarine*";
+              }
+              {
+                action = "allow";
+                field = "name";
+                pattern = "hyprcursor*";
+              }
+              {
+                action = "allow";
+                field = "name";
+                pattern = "hyprgraphics*";
+              }
+              {
+                action = "allow";
+                field = "name";
                 pattern = "hyprland*";
+              }
+              {
+                action = "allow";
+                field = "name";
+                pattern = "hyprlang*";
+              }
+              {
+                action = "allow";
+                field = "name";
+                pattern = "hyprtoolkit*";
+              }
+              {
+                action = "allow";
+                field = "name";
+                pattern = "hyprutils*";
+              }
+              {
+                action = "allow";
+                field = "name";
+                pattern = "hyprwayland-scanner*";
+              }
+              {
+                action = "allow";
+                field = "name";
+                pattern = "hyprwire*";
               }
               {
                 action = "allow";
@@ -78,118 +118,56 @@ in
                 field = "name";
                 pattern = "libghostty-vt*";
               }
+              {
+                action = "allow";
+                field = "name";
+                pattern = "iterm2_themes*";
+              }
+              {
+                action = "allow";
+                field = "name";
+                pattern = "zig-packages*";
+              }
             ];
           }
           {
             url = "https://anyrun.cachix.org";
             public_key = "anyrun.cachix.org-1:pqBobmOjI7nKlsUMV25u9QHa9btJK65/C8vnO3p346s=";
-            filters = [
-              {
-                action = "allow";
-                field = "name";
-                pattern = "anyrun*";
-              }
-              {
-                action = "allow";
-                field = "name";
-                pattern = "applications*";
-              }
-              {
-                action = "allow";
-                field = "name";
-                pattern = "dictionary*";
-              }
-              {
-                action = "allow";
-                field = "name";
-                pattern = "kidex*";
-              }
-              {
-                action = "allow";
-                field = "name";
-                pattern = "nix-run*";
-              }
-              {
-                action = "allow";
-                field = "name";
-                pattern = "actions*";
-              }
-              {
-                action = "allow";
-                field = "name";
-                pattern = "randr*";
-              }
-              {
-                action = "allow";
-                field = "name";
-                pattern = "rink*";
-              }
-              {
-                action = "allow";
-                field = "name";
-                pattern = "shell*";
-              }
-              {
-                action = "allow";
-                field = "name";
-                pattern = "stdin*";
-              }
-              {
-                action = "allow";
-                field = "name";
-                pattern = "symbols*";
-              }
-              {
-                action = "allow";
-                field = "name";
-                pattern = "translate*";
-              }
-              {
-                action = "allow";
-                field = "name";
-                pattern = "websearch*";
-              }
-              {
-                action = "allow";
-                field = "name";
-                pattern = "niri-focus*";
-              }
-              {
-                action = "allow";
-                field = "name";
-                pattern = "anyrun-provider*";
-              }
-            ];
           }
           {
             url = "https://ayugram-desktop.cachix.org";
             public_key = "ayugram-desktop.cachix.org-1:AZ5EqHrJsAKL5YkZYLPEsb1FdD9QlypUwQ0REcJftgA=";
+            public_keys = [
+              "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+              "devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw="
+            ];
             filters = [
               {
                 action = "allow";
                 field = "name";
                 pattern = "ayugram-desktop*";
               }
-            ];
-          }
-          {
-            url = "https://tg-owt.cachix.org";
-            public_key = "tg-owt.cachix.org-1:lp0BukIhSK3EIyLcDhDZ5zABgT48nmNp6t4SnZ0wr8w=";
-            filters = [
               {
                 action = "allow";
                 field = "name";
                 pattern = "tg_owt*";
               }
+              {
+                action = "allow";
+                field = "name";
+                pattern = "source";
+              }
             ];
           }
           {
             url = "https://install.determinate.systems";
-            public_key = "cache.flakehub.com-3:hJuILl5sVK4iKm86JzgdXW12Y2Hwd5G07qKtHTOcDCM=";
           }
           {
             url = "https://re-cache.cachix.org";
             public_key = "re-cache.cachix.org-1:zIzN9Bp2Lwpt5qMc5XReiFsgSx6G4+wZMy9UHCDJ4X4=";
+            public_keys = [
+              "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+            ];
           }
           {
             url = "https://cache.lantian.pub/lantian";

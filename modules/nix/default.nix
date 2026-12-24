@@ -68,6 +68,7 @@ in
         eval-cores = "0";
         lazy-trees = true;
         connect-timeout = 30;
+        narinfo-cache-negative-ttl = 300;
         warn-dirty = false;
         auto-optimise-store = false;
         builders-use-substitutes = true;
