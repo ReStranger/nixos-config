@@ -26,5 +26,10 @@ in
         i = "recolor";
       };
     };
+    stylix.targets.gtk.extraCss = ''
+      #zathura {
+        backdrop-filter: blur(14px);
+      }
+    '';
   };
 }
