@@ -143,6 +143,9 @@ in
             enable_anr_dialog = false;
             disable_hyprland_logo = true; # If true disables the random hyprland logo / anime girl background. :(
             disable_splash_rendering = true;
+            float_force_onscreen = 2;
+            animate_manual_resizes = true;
+            animate_mouse_windowdragging = true;
           };
 
           cursor = {
