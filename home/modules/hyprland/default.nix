@@ -145,6 +145,14 @@ in
             disable_splash_rendering = true;
           };
 
+          cursor = {
+            persistent_warps = true;
+            warp_on_change_workspace = 1;
+            warp_on_toggle_special = 1;
+          };
+
+          gestures.workspace_swipe_create_new = false;
+
           xwayland = {
             enabled = true;
             force_zero_scaling = true;
@@ -161,10 +169,12 @@ in
             touchpad = {
               middle_button_emulation = isLaptop;
               natural_scroll = true;
+              drag_lock = 2;
             };
 
             sensitivity = 0;
             accel_profile = "flat";
+            focus_on_close = 2;
           };
 
           ecosystem = {
