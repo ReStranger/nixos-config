@@ -133,19 +133,16 @@ in
             preserve_split = true; # You probably want this
           };
 
-          master = {
-            new_status = "master";
-          };
+          master.new_status = "master";
 
-          scrolling = {
-            fullscreen_on_one_column = true;
-          };
+          scrolling.fullscreen_on_one_column = true;
 
           misc = {
             force_default_wallpaper = 0; # Set to 0 or 1 to disable the anime mascot wallpapers
             middle_click_paste = false;
             enable_anr_dialog = false;
             disable_hyprland_logo = true; # If true disables the random hyprland logo / anime girl background. :(
+            disable_splash_rendering = true;
           };
 
           xwayland = {
@@ -170,7 +167,10 @@ in
             accel_profile = "flat";
           };
 
-          ecosystem.no_update_news = true;
+          ecosystem = {
+            no_update_news = true;
+            no_donation_nag = true;
+          };
         };
 
         gesture = mkIf isLaptop [
