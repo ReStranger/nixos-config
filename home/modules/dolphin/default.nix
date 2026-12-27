@@ -20,6 +20,7 @@ in
         kdePackages.qtsvg
         # ffmpeg-headless
         kdePackages.ffmpegthumbs
+        kdePackages.kio-extras
         kdePackages.kio-fuse
       ];
     };
