@@ -69,24 +69,18 @@ buildNpmPackage (finalAttrs: {
 
     npm run build:offline
 
-    mkdir -p "$TMPDIR/bun-cfg"
-    cat > "$TMPDIR/bun-cfg/tsconfig.json" <<'EOF'
-    {
-      "compilerOptions": {
-        "resolveJsonModule": true,
-        "allowImportingTsExtensions": true,
-        "module": "NodeNext",
-        "moduleResolution": "NodeNext"
-      },
-      "files": []
-    }
-    EOF
+    # AOT type-checks the bundle. The repo's root tsconfig paths point at
+    # workspace TS sources, which AOT cannot type (JSON model imports), so use
+    # an empty tsconfig and bundle the built dist JS instead.
+    printf '{ "compilerOptions": {} }\n' > packages/coding-agent/tsconfig.bun.json
 
     pushd packages/coding-agent
-    bun build --compile --aot --aot-allow-code-from-disk --no-compile-autoload-bunfig --no-compile-autoload-dotenv \
-      --tsconfig-override "$TMPDIR/bun-cfg/tsconfig.json" \
-      ./src/bun/cli.ts ./src/utils/image-resize-worker.ts ./src/extensions/codemode/worker.ts \
-      --outfile $TMPDIR/pi
+    bun build --compile --aot --aot-allow-code-from-disk \
+      --tsconfig-override ./tsconfig.bun.json \
+      --no-compile-autoload-bunfig --no-compile-autoload-dotenv \
+      --compile-autoload-package-json \
+      ./dist/bun/cli.js ./src/utils/image-resize-worker.ts ./src/extensions/codemode/worker.ts \
+      --outfile "$TMPDIR/pi"
     popd
 
     runHook postBuild
