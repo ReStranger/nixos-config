@@ -96,7 +96,7 @@
     tmux-nerd-font-window-name.url = "github:joshmedeski/tmux-nerd-font-window-name";
 
     quickshell = {
-      url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
+      url = "git+https://git.outfoxxed.me/quickshell/quickshell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
