@@ -117,11 +117,12 @@ in
               xray = false;
               special = false;
             };
+
+            motion_blur.enabled = true;
+            wobble.enabled = true;
           };
 
-          animations = {
-            enabled = true;
-          };
+          animations.enabled = true;
 
           dwindle = {
             preserve_split = true; # You probably want this
