@@ -102,8 +102,14 @@
       no_focus = true;
     }
 
+    # Immediate in games
     {
       match.class = "cs2";
+      immediate = true;
+    }
+    {
+      name = "steam-games-immediate";
+      match.class = "^steam_app_.*$";
       immediate = true;
     }
 
